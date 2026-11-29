@@ -1,0 +1,327 @@
+{
+  "date": "2026-11-29",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-11-29T07:39:06Z",
+    "confidence": 0.65,
+    "issues": [
+      "rounds derived: warm up 6 = 3 sets x 2 stations",
+      "rounds derived: prehab 6 = 3sets x 2 stations",
+      "rounds derived: conditioning 12 = 2 rounds x 3 numbered stations x 2x each (3min on/3min off = 72min total, no block minutes stated)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "unknown movements -> custom: handwalk + push up",
+      "no hashtag / rpe line in the text; no hyrox program published",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": null,
+  "rpe": null,
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "erg",
+                        "name": "Erg (choice)",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "ski",
+                          "bike"
+                        ],
+                        "text": "row/ski/bike"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:handwalk + push up",
+                        "name": "Handwalk + push up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "down dog+seal",
+                          "sumo squat stretch"
+                        ],
+                        "text": "handwalk+push up/down dog+seal/sumo squat stretch"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/ski/bike\nhandwalk+push up/down dog+seal/sumo squat stretch"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "hollow hold"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "plank-up",
+                        "name": "Plank up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "plank ups"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab\n3sets\n30sec on/10sec off\nhollow hold\nplank ups"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "conditioning",
+          "tags": [
+            "conditioning"
+          ],
+          "label": "conditioning",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 180,
+                "restSec": 180,
+                "rounds": 12,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. max m row rpe 8"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. max m ski rpe 8"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. max m bike rpe 8"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "conditioning\n2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
+        }
+      ]
+    }
+  ]
+}

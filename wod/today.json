@@ -1,24 +1,23 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-11-28T07:39:20Z",
-    "confidence": 0.6,
+    "at": "2026-11-29T07:39:06Z",
+    "confidence": 0.65,
     "issues": [
-      "rounds derived: class warm up 6 = 3 sets x 2 stations",
-      "rounds derived: class prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line read as per-set rotation (alternatives list the other sets' movements)",
-      "metcon: ascending ladder '1-2-3-4-5-6-etc' open-ended inside amrap 40min; steps kept as written [1..6], by 1 — continuation beyond 6 not enumerated",
-      "metcon: '*complex b/w sets' read as betweenSets rider (6 toes to bar + 4 pull ups + 2 BMU); BMU = bar muscle up",
-      "scale mapped loads first (15/10 -> the three double db movements), then elevated hspu -> hspu, hand release/kneeling push ups -> push ups, knee raises -> toes to bar, ring rows -> pull ups, pull ups/chest to bar -> BMU, burpee to target -> burpees over db's",
-      "unknown movements -> custom: down up, samson stretch, db side bend, burpee over db",
+      "rounds derived: warm up 6 = 3 sets x 2 stations",
+      "rounds derived: prehab 6 = 3sets x 2 stations",
+      "rounds derived: conditioning 12 = 2 rounds x 3 numbered stations x 2x each (3min on/3min off = 72min total, no block minutes stated)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "unknown movements -> custom: handwalk + push up",
+      "no hashtag / rpe line in the text; no hyrox program published",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#teamday",
-  "rpe": "8",
+  "hashtag": null,
+  "rpe": null,
   "flags": [],
   "programs": [
     {
@@ -36,7 +35,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 6,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -65,29 +64,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:down up",
-                        "name": "Down up",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "down ups"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "custom:samson stretch",
-                        "name": "Samson stretch",
+                        "id": "erg",
+                        "name": "Erg (choice)",
                         "qty": {
                           "mode": "none"
                         },
@@ -97,10 +75,34 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "instep stretch + rotation",
-                          "down dog & seal"
+                          "ski",
+                          "bike"
                         ],
-                        "text": "samson stretch/instep stretch + rotation/down dog & seal"
+                        "text": "row/ski/bike"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:handwalk + push up",
+                        "name": "Handwalk + push up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "down dog+seal",
+                          "sumo squat stretch"
+                        ],
+                        "text": "handwalk+push up/down dog+seal/sumo squat stretch"
                       }
                     ]
                   }
@@ -114,7 +116,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\ndown ups\nsamson stretch/instep stretch + rotation/down dog & seal"
+          "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/ski/bike\nhandwalk+push up/down dog+seal/sumo squat stretch"
         },
         {
           "ordinal": 2,
@@ -127,7 +129,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 5,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -156,8 +158,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "tuck-sit-hang",
-                        "name": "Tuck sit hang",
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -167,7 +169,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "tuck sit hang"
+                        "text": "hollow hold"
                       }
                     ]
                   },
@@ -177,8 +179,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:db side bend",
-                        "name": "DB side bend",
+                        "id": "plank-up",
+                        "name": "Plank up",
                         "qty": {
                           "mode": "none"
                         },
@@ -188,7 +190,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "db side bends"
+                        "text": "plank ups"
                       }
                     ]
                   }
@@ -197,31 +199,28 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n30sec on/10sec off"
+              "raw": "3sets\n30sec on/10sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\ntuck sit hang\ndb side bends"
+          "raw": "prehab\n3sets\n30sec on/10sec off\nhollow hold\nplank ups"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "metcon",
+          "kind": "conditioning",
           "tags": [
-            "metcon"
+            "conditioning"
           ],
-          "label": "metcon",
+          "label": "conditioning",
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 40,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
-          "partner": {
-            "mode": "teams",
-            "note": "teams of two"
-          },
+          "partner": null,
           "optional": false,
           "bonus": false,
           "segments": [
@@ -229,241 +228,98 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": "reps",
+              "intent": null,
               "clock": {
-                "type": "amrap",
-                "sec": 2400,
-                "maxSec": null
+                "type": "interval",
+                "workSec": 180,
+                "restSec": 180,
+                "rounds": 12,
+                "stationMode": "rotate"
               },
-              "scheme": {
-                "type": "ascending",
-                "steps": [
-                  1,
-                  2,
-                  3,
-                  4,
-                  5,
-                  6
-                ],
-                "unit": "reps",
-                "by": 1,
-                "appliesTo": "all",
-                "scaled": null,
-                "pcts": null
-              },
+              "scheme": null,
               "work": {
-                "mode": "rows",
-                "rows": [
+                "mode": "stations",
+                "stations": [
                   {
-                    "id": "db-hang-power-clean-and-jerk",
-                    "name": "Double DB hang power clean & jerk",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "double db hang power clean & jerks 22,5/15"
+                    "n": 1,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. max m row rpe 8"
+                      }
+                    ]
                   },
                   {
-                    "id": "handstand-push-up",
-                    "name": "Handstand push up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "handstand push ups"
+                    "n": 2,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. max m ski rpe 8"
+                      }
+                    ]
                   },
                   {
-                    "id": "db-thruster",
-                    "name": "Double DB thruster",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "double db thruster 22,5/15"
-                  },
-                  {
-                    "id": "push-up",
-                    "name": "Push up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "push ups"
-                  },
-                  {
-                    "id": "db-devils-press",
-                    "name": "Double DB devils press",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "double db devils press 22,5/15"
-                  },
-                  {
-                    "id": "custom:burpee over db",
-                    "name": "Burpee over DB",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "burpees over db's"
+                    "n": 3,
+                    "repeat": 2,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "max",
+                          "maxUnit": "m"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "8"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. max m bike rpe 8"
+                      }
+                    ]
                   }
                 ]
               },
-              "riders": [
-                {
-                  "kind": "betweenSets",
-                  "everySec": null,
-                  "text": "*complex b/w sets",
-                  "items": [
-                    {
-                      "id": "toes-to-bar",
-                      "name": "Toes to bar",
-                      "qty": {
-                        "mode": "reps",
-                        "value": 6
-                      },
-                      "perSide": false,
-                      "load": {
-                        "mode": "none"
-                      },
-                      "mods": {},
-                      "alternatives": [],
-                      "text": "6 toes to bar"
-                    },
-                    {
-                      "id": "pull-up",
-                      "name": "Pull up",
-                      "qty": {
-                        "mode": "reps",
-                        "value": 4
-                      },
-                      "perSide": false,
-                      "load": {
-                        "mode": "none"
-                      },
-                      "mods": {},
-                      "alternatives": [],
-                      "text": "4 pull ups"
-                    },
-                    {
-                      "id": "bar-muscle-up",
-                      "name": "Bar muscle up",
-                      "qty": {
-                        "mode": "reps",
-                        "value": 2
-                      },
-                      "perSide": false,
-                      "load": {
-                        "mode": "none"
-                      },
-                      "mods": {},
-                      "alternatives": [],
-                      "text": "2 BMU"
-                    }
-                  ]
-                }
-              ],
+              "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "amrap 40min\n1-2-3-4-5-6-etc reps"
+              "raw": "2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
             }
           ],
-          "scale": [
-            {
-              "target": "double db hang power clean & jerk / double db thruster / double db devils press",
-              "options": [
-                "15/10"
-              ]
-            },
-            {
-              "target": "handstand push ups",
-              "options": [
-                "elevated hspu"
-              ]
-            },
-            {
-              "target": "push ups",
-              "options": [
-                "hand release push ups",
-                "kneeling push ups"
-              ]
-            },
-            {
-              "target": "toes to bar",
-              "options": [
-                "knee raises"
-              ]
-            },
-            {
-              "target": "pull ups",
-              "options": [
-                "ring rows"
-              ]
-            },
-            {
-              "target": "BMU",
-              "options": [
-                "pull ups",
-                "chest to bar"
-              ]
-            },
-            {
-              "target": "burpees over db's",
-              "options": [
-                "burpee to target"
-              ]
-            }
-          ],
-          "notes": [
-            "scale 15/10, elevated hspu, hand release push ups, kneeling push ups, knee raises, ring rows, pull ups, chest to bar, burpee to target"
-          ],
-          "raw": "metcon (40min)\nteams of two\namrap 40min\n1-2-3-4-5-6-etc reps\ndouble db hang power clean & jerks 22,5/15\nhandstand push ups\ndouble db thruster 22,5/15\npush ups\ndouble db devils press 22,5/15\nburpees over db's\n*complex b/w sets\n6 toes to bar\n4 pull ups\n2 BMU\nscale 15/10, elevated hspu, hand release push ups, kneeling push ups, knee raises, ring rows, pull ups, chest to bar, burpee to target\n#teamday\nrpe8"
+          "scale": [],
+          "notes": [],
+          "raw": "conditioning\n2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
         }
       ]
     }
