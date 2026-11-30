@@ -1,23 +1,24 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-11-29T07:39:06Z",
-    "confidence": 0.65,
+    "at": "2026-11-30T07:39:27Z",
+    "confidence": 0.6,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations",
-      "rounds derived: prehab 6 = 3sets x 2 stations",
-      "rounds derived: conditioning 12 = 2 rounds x 3 numbered stations x 2x each (3min on/3min off = 72min total, no block minutes stated)",
-      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
-      "unknown movements -> custom: handwalk + push up",
-      "no hashtag / rpe line in the text; no hyrox program published",
+      "rounds derived: warm up 6 = 2 sets x 3 stations",
+      "rounds derived: prehab 6 = 3 sets x 2 stations",
+      "warm up '/' line read as per-set rotation (instep stretch + rotation / down dog & seal across the 2 sets)",
+      "metcon 'thruter' read as thruster (typo not corrected by normalize.py)",
+      "metcon Victoria benchmark: forTime rounds 5 from text; capSec 2100 from metcon (35min) per 2026-10-29 fixture",
+      "'14 box jumps 60/50' = box height cm; '27 swing 24/16' read as kettlebell swing (kg)",
+      "scale '30/20' mapped to barbell loads (thruster + sumo deadlift high pull 43/30); '16/12' mapped to kb swing 24/16",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": null,
-  "rpe": null,
+  "hashtag": "#benchmarkday",
+  "rpe": "8",
   "flags": [],
   "programs": [
     {
@@ -35,7 +36,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": null,
+          "minutes": 6,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -64,8 +65,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "step-up",
+                        "name": "Step up",
                         "qty": {
                           "mode": "none"
                         },
@@ -74,11 +75,8 @@
                           "mode": "none"
                         },
                         "mods": {},
-                        "alternatives": [
-                          "ski",
-                          "bike"
-                        ],
-                        "text": "row/ski/bike"
+                        "alternatives": [],
+                        "text": "step ups"
                       }
                     ]
                   },
@@ -88,8 +86,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:handwalk + push up",
-                        "name": "Handwalk + push up",
+                        "id": "down-up",
+                        "name": "Down up",
                         "qty": {
                           "mode": "none"
                         },
@@ -98,11 +96,33 @@
                           "mode": "none"
                         },
                         "mods": {},
+                        "alternatives": [],
+                        "text": "down ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "instep-stretch-rotation",
+                        "name": "Instep stretch + rotation",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {
+                          "rotation": "perSet"
+                        },
                         "alternatives": [
-                          "down dog+seal",
-                          "sumo squat stretch"
+                          "down dog & seal"
                         ],
-                        "text": "handwalk+push up/down dog+seal/sumo squat stretch"
+                        "text": "instep stretch + rotation/down dog & seal"
                       }
                     ]
                   }
@@ -111,12 +131,12 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n45sec on/15sec off"
+              "raw": "2 sets\n45sec on/15sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/ski/bike\nhandwalk+push up/down dog+seal/sumo squat stretch"
+          "raw": "warm up (6min)\n2 sets\n45sec on/15sec off\nstep ups\ndown ups\ninstep stretch + rotation/down dog & seal"
         },
         {
           "ordinal": 2,
@@ -129,7 +149,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": null,
+          "minutes": 5,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -158,8 +178,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "hollow-hold",
-                        "name": "Hollow hold",
+                        "id": "roll-out",
+                        "name": "Barbell roll out",
                         "qty": {
                           "mode": "none"
                         },
@@ -169,7 +189,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "hollow hold"
+                        "text": "barbell roll outs"
                       }
                     ]
                   },
@@ -179,8 +199,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "plank-up",
-                        "name": "Plank up",
+                        "id": "kb-twist",
+                        "name": "KB twist",
                         "qty": {
                           "mode": "none"
                         },
@@ -190,7 +210,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "plank ups"
+                        "text": "kb twist"
                       }
                     ]
                   }
@@ -199,25 +219,25 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3sets\n30sec on/10sec off"
+              "raw": "3 sets\n30sec on/10sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab\n3sets\n30sec on/10sec off\nhollow hold\nplank ups"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell roll outs\nkb twist"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "conditioning",
+          "kind": "metcon",
           "tags": [
-            "conditioning"
+            "metcon"
           ],
-          "label": "conditioning",
+          "label": "metcon",
           "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": null,
+          "name": "Victoria",
+          "benchmark": true,
+          "minutes": 35,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -228,98 +248,137 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": null,
+              "intent": "time",
               "clock": {
-                "type": "interval",
-                "workSec": 180,
-                "restSec": 180,
-                "rounds": 12,
-                "stationMode": "rotate"
+                "type": "forTime",
+                "rounds": 5,
+                "capSec": 2100,
+                "roundRestSec": null,
+                "eachForTime": false
               },
               "scheme": null,
               "work": {
-                "mode": "stations",
-                "stations": [
+                "mode": "rows",
+                "rows": [
                   {
-                    "n": 1,
-                    "repeat": 2,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "row",
-                        "name": "Row",
-                        "qty": {
-                          "mode": "max",
-                          "maxUnit": "m"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "rpe",
-                          "rpe": "8"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "1. max m row rpe 8"
-                      }
-                    ]
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 43,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 thruter 43/30"
                   },
                   {
-                    "n": 2,
-                    "repeat": 2,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "ski",
-                        "name": "Ski",
-                        "qty": {
-                          "mode": "max",
-                          "maxUnit": "m"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "rpe",
-                          "rpe": "8"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "2. max m ski rpe 8"
-                      }
-                    ]
+                    "id": "box-jump",
+                    "name": "Box jump",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 14
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 50,
+                      "unit": "cm"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "14 box jumps 60/50"
                   },
                   {
-                    "n": 3,
-                    "repeat": 2,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "bike",
-                        "name": "Bike",
-                        "qty": {
-                          "mode": "max",
-                          "maxUnit": "m"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "rpe",
-                          "rpe": "8"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "3. max m bike rpe 8"
-                      }
-                    ]
+                    "id": "sumo-deadlift-high-pull",
+                    "name": "Sumo deadlift high pull",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 43,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 sumo deadlift high pulls 43/30"
+                  },
+                  {
+                    "id": "burpee",
+                    "name": "Burpee",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 burpees"
+                  },
+                  {
+                    "id": "kb-swing",
+                    "name": "KB swing",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 27
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 24,
+                      "f": 16,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "27 swing 24/16"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
+              "raw": "benchmark\n\"Victoria\"\n5 rounds\nfor time"
             }
           ],
-          "scale": [],
-          "notes": [],
-          "raw": "conditioning\n2 rounds\n2x\n3min on/3min off\n1. max m row rpe 8\n2x\n3min on/3min off\n2. max m ski rpe 8\n2x\n3min on/3min off\n3. max m bike rpe 8"
+          "scale": [
+            {
+              "target": "thruster",
+              "options": [
+                "30/20"
+              ]
+            },
+            {
+              "target": "sumo-deadlift-high-pull",
+              "options": [
+                "30/20"
+              ]
+            },
+            {
+              "target": "kb-swing",
+              "options": [
+                "16/12"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 30/20, 16/12"
+          ],
+          "raw": "metcon (35min)\nbenchmark\n\"Victoria\"\n5 rounds\nfor time\n10 thruter 43/30\n14 box jumps 60/50\n12 sumo deadlift high pulls 43/30\n12 burpees\n27 swing 24/16\nscale 30/20, 16/12\n#benchmarkday\nrpe8"
         }
       ]
     }

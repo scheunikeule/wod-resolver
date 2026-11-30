@@ -1,0 +1,386 @@
+{
+  "date": "2026-11-30",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-11-30T07:39:27Z",
+    "confidence": 0.6,
+    "issues": [
+      "rounds derived: warm up 6 = 2 sets x 3 stations",
+      "rounds derived: prehab 6 = 3 sets x 2 stations",
+      "warm up '/' line read as per-set rotation (instep stretch + rotation / down dog & seal across the 2 sets)",
+      "metcon 'thruter' read as thruster (typo not corrected by normalize.py)",
+      "metcon Victoria benchmark: forTime rounds 5 from text; capSec 2100 from metcon (35min) per 2026-10-29 fixture",
+      "'14 box jumps 60/50' = box height cm; '27 swing 24/16' read as kettlebell swing (kg)",
+      "scale '30/20' mapped to barbell loads (thruster + sumo deadlift high pull 43/30); '16/12' mapped to kb swing 24/16",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#benchmarkday",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "step-up",
+                        "name": "Step up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "step ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "down-up",
+                        "name": "Down up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "down ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "instep-stretch-rotation",
+                        "name": "Instep stretch + rotation",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {
+                          "rotation": "perSet"
+                        },
+                        "alternatives": [
+                          "down dog & seal"
+                        ],
+                        "text": "instep stretch + rotation/down dog & seal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "2 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n2 sets\n45sec on/15sec off\nstep ups\ndown ups\ninstep stretch + rotation/down dog & seal"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "roll-out",
+                        "name": "Barbell roll out",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "barbell roll outs"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "kb-twist",
+                        "name": "KB twist",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "kb twist"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell roll outs\nkb twist"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": "Victoria",
+          "benchmark": true,
+          "minutes": 35,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 5,
+                "capSec": 2100,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 43,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 thruter 43/30"
+                  },
+                  {
+                    "id": "box-jump",
+                    "name": "Box jump",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 14
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 50,
+                      "unit": "cm"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "14 box jumps 60/50"
+                  },
+                  {
+                    "id": "sumo-deadlift-high-pull",
+                    "name": "Sumo deadlift high pull",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 43,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 sumo deadlift high pulls 43/30"
+                  },
+                  {
+                    "id": "burpee",
+                    "name": "Burpee",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 burpees"
+                  },
+                  {
+                    "id": "kb-swing",
+                    "name": "KB swing",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 27
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 24,
+                      "f": 16,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "27 swing 24/16"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "benchmark\n\"Victoria\"\n5 rounds\nfor time"
+            }
+          ],
+          "scale": [
+            {
+              "target": "thruster",
+              "options": [
+                "30/20"
+              ]
+            },
+            {
+              "target": "sumo-deadlift-high-pull",
+              "options": [
+                "30/20"
+              ]
+            },
+            {
+              "target": "kb-swing",
+              "options": [
+                "16/12"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 30/20, 16/12"
+          ],
+          "raw": "metcon (35min)\nbenchmark\n\"Victoria\"\n5 rounds\nfor time\n10 thruter 43/30\n14 box jumps 60/50\n12 sumo deadlift high pulls 43/30\n12 burpees\n27 swing 24/16\nscale 30/20, 16/12\n#benchmarkday\nrpe8"
+        }
+      ]
+    }
+  ]
+}
