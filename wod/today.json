@@ -1,25 +1,27 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-01T07:39:37Z",
-    "confidence": 0.55,
+    "at": "2026-12-02T08:32:09Z",
+    "confidence": 0.45,
     "issues": [
-      "rounds derived: prehab 6 = 3 sets x 2 stations",
-      "prehab '30sec/10sec' read as 30sec on/10sec off",
-      "warm up 'dynamic warm up' has no structure: clock none",
-      "strength 'every 2min x 8' = emom 120s x 8 (16min within 18min block); lift named only in the row (push press @83%)",
-      "metcon '16 alt db power snatches 22,5/15' = db pair 22.5/15 kg",
-      "scale mapped loads first (15/10 -> alt db power snatch), then elevated hspu, hand release push ups -> hspu; leg raises, knee raises -> toes to bar",
+      "rounds derived: warm up 6 = 3 sets x 2 stations",
+      "warm up '/' line read as per-set rotation (instep stretch + rotation / samson stretch / down dog & seal, one per set)",
+      "prehab: no sets stated and 5min / 40s cycle is not whole (7.5) -> interval rounds null",
+      "strength: 'back off set' is a backoff segment of the heavy complex block (chain then); every 30sec x 10 = emom 30s x 10; @85% of complex (pctOf 'complex')",
+      "strength: '1squat snatch' read as 1 squat snatch (missing space)",
+      "metcon: for time, capSec null (no cap stated); 18min is block window",
+      "metcon '40 weighted sit ups 20/15' read as pair 20/15 kg",
+      "scale mapped loads first (30/20 -> OHS 40/30, 40/30 -> OHS 60/45), then frontsquats -> overhead squat, sit ups -> weighted sit up",
       "no hyrox program published",
-      "unknown movements -> custom: dynamic warm up, nose to wall handstand hold",
+      "unknown movements -> custom: wall squat, barbell roll out, double jump burpee over bar, weighted sit up",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#pushpushpush",
-  "rpe": "7",
+  "hashtag": "#welovetolift",
+  "rpe": "8",
   "flags": [],
   "programs": [
     {
@@ -50,37 +52,74 @@
               "title": null,
               "intent": null,
               "clock": {
-                "type": "none"
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
               },
               "scheme": null,
               "work": {
-                "mode": "rows",
-                "rows": [
+                "mode": "stations",
+                "stations": [
                   {
-                    "id": "custom:dynamic warm up",
-                    "name": "Dynamic warm up",
-                    "qty": {
-                      "mode": "none"
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "dynamic warm up"
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "down-up",
+                        "name": "Down up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "down ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "instep-stretch-rotation",
+                        "name": "Instep stretch + rotation",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {
+                          "rotation": "perSet"
+                        },
+                        "alternatives": [
+                          "samson stretch",
+                          "down dog & seal"
+                        ],
+                        "text": "instep stretch + rotation/samson stretch/down dog & seal"
+                      }
+                    ]
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "dynamic warm up"
+              "raw": "3 sets\n45sec on/15sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\ndynamic warm up"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\ndown ups\ninstep stretch + rotation/samson stretch/down dog & seal"
         },
         {
           "ordinal": 2,
@@ -109,7 +148,7 @@
                 "type": "interval",
                 "workSec": 30,
                 "restSec": 10,
-                "rounds": 6,
+                "rounds": null,
                 "stationMode": "rotate"
               },
               "scheme": null,
@@ -122,8 +161,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:nose to wall handstand hold",
-                        "name": "Nose to wall handstand hold",
+                        "id": "custom:wall squat",
+                        "name": "Wall squat",
                         "qty": {
                           "mode": "none"
                         },
@@ -131,9 +170,12 @@
                         "load": {
                           "mode": "none"
                         },
-                        "mods": {},
+                        "mods": {
+                          "pauseSec": 2,
+                          "pausePosition": "bottom"
+                        },
                         "alternatives": [],
-                        "text": "nose to wall handstand hold"
+                        "text": "wall squat with 2sec pause in bottom"
                       }
                     ]
                   },
@@ -143,8 +185,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "tuck-sit-hang",
-                        "name": "Tuck sit hang",
+                        "id": "custom:barbell roll out",
+                        "name": "Barbell roll out",
                         "qty": {
                           "mode": "none"
                         },
@@ -154,7 +196,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "tuck sit hang"
+                        "text": "barbell roll outs"
                       }
                     ]
                   }
@@ -163,12 +205,12 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n30sec/10sec"
+              "raw": "30sec on/10sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec/10sec\nnose to wall handstand hold\ntuck sit hang"
+          "raw": "prehab (5min)\n30sec on/10sec off\nwall squat with 2sec pause in bottom\nbarbell roll outs"
         },
         {
           "ordinal": 3,
@@ -178,7 +220,120 @@
             "strength"
           ],
           "label": "strength",
-          "focus": "push press",
+          "focus": "squat snatch + overhead squat",
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "heavy",
+              "chain": null,
+              "title": null,
+              "intent": "heavy",
+              "clock": {
+                "type": "heavy",
+                "windowSec": null,
+                "target": "heavy complex squat snatch + overhead squat"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "squat-snatch",
+                    "name": "Complex squat snatch + overhead squat",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "work up to a heavy complex squat snatch + overhead squat",
+                    "parts": [
+                      {
+                        "id": "squat-snatch",
+                        "name": "Squat snatch",
+                        "reps": null
+                      },
+                      {
+                        "id": "overhead-squat",
+                        "name": "Overhead squat",
+                        "reps": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "work up to a heavy complex squat snatch + overhead squat"
+            },
+            {
+              "role": "backoff",
+              "chain": "then",
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 30,
+                "rounds": 10,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "squat-snatch",
+                    "name": "Pause squat snatch",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 1
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pct",
+                      "pct": 85,
+                      "pctOf": "complex"
+                    },
+                    "mods": {
+                      "pauseSec": 2,
+                      "pausePosition": "bottom"
+                    },
+                    "alternatives": [],
+                    "text": "1squat snatch with 2sec pause in bottom @85% of complex"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "back off set\nevery 30sec x 10"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "strength (20min)\nwork up to a heavy complex squat snatch + overhead squat\nback off set\nevery 30sec x 10\n1squat snatch with 2sec pause in bottom @85% of complex"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
           "name": null,
           "benchmark": false,
           "minutes": 18,
@@ -192,161 +347,155 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": null,
+              "intent": "time",
               "clock": {
-                "type": "emom",
-                "everySec": 120,
-                "rounds": 8,
-                "alternate": false,
-                "ranges": []
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "push-press",
-                    "name": "Push press",
+                    "id": "overhead-squat",
+                    "name": "Overhead squat",
                     "qty": {
                       "mode": "reps",
-                      "value": 3
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pct",
-                      "pct": 83,
-                      "pctOf": "1rm"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "3 push press @83%"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "every 2min x 8"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "strength (18min)\nevery 2min x 8\n3 push press @83%"
-        },
-        {
-          "ordinal": 4,
-          "letter": null,
-          "kind": "metcon",
-          "tags": [
-            "metcon"
-          ],
-          "label": "metcon",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": 15,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": "reps",
-              "clock": {
-                "type": "amrap",
-                "sec": 900,
-                "maxSec": null
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "handstand-push-up",
-                    "name": "Handstand push up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 8
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "bw"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "8 handstand push ups"
-                  },
-                  {
-                    "id": "toes-to-bar",
-                    "name": "Toes to Bar",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 12
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "bw"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "12 toes to bar"
-                  },
-                  {
-                    "id": "db-snatch",
-                    "name": "Alt DB power snatch",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 16
+                      "value": 40
                     },
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 22.5,
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "40 overheadsquats 40/30"
+                  },
+                  {
+                    "id": "burpee-over-bar",
+                    "name": "Burpee over bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 40
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "40 burpees over bar"
+                  },
+                  {
+                    "id": "sit-up",
+                    "name": "Sit up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 80
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "80 sit ups"
+                  },
+                  {
+                    "id": "overhead-squat",
+                    "name": "Overhead squat",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 45,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 overheadsquats 60/45"
+                  },
+                  {
+                    "id": "custom:double jump burpee over bar",
+                    "name": "Double jump burpee over bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 double jump burpee over bar"
+                  },
+                  {
+                    "id": "custom:weighted sit up",
+                    "name": "Weighted sit up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 40
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 20,
                       "f": 15,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "16 alt db power snatches 22,5/15"
+                    "text": "40 weighted sit ups 20/15"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "amrap 15min"
+              "raw": "for time"
             }
           ],
           "scale": [
             {
-              "target": "db-snatch",
+              "target": "overhead-squat 40/30",
               "options": [
-                "15/10"
+                "30/20"
               ]
             },
             {
-              "target": "handstand-push-up",
+              "target": "overhead-squat 60/45",
               "options": [
-                "elevated hspu",
-                "hand release push ups"
+                "40/30"
               ]
             },
             {
-              "target": "toes-to-bar",
+              "target": "overhead-squat",
               "options": [
-                "leg raises",
-                "knee raises"
+                "frontsquats"
+              ]
+            },
+            {
+              "target": "custom:weighted sit up",
+              "options": [
+                "sit ups"
               ]
             }
           ],
           "notes": [
-            "scale elevated hspu, hand release push ups, leg raises, knee raises, 15/10"
+            "scale 30/20, 40/30, frontsquats, sit ups"
           ],
-          "raw": "metcon (15min)\namrap 15min\n8 handstand push ups\n12 toes to bar\n16 alt db power snatches 22,5/15\nscale elevated hspu, hand release push ups, leg raises, knee raises, 15/10\n#pushpushpush\nrpe7"
+          "raw": "metcon (18min)\nfor time\n40 overheadsquats 40/30\n40 burpees over bar\n80 sit ups\n20 overheadsquats 60/45\n20 double jump burpee over bar\n40 weighted sit ups 20/15\nscale 30/20, 40/30, frontsquats, sit ups\n#welovetolift\nrpe8"
         }
       ]
     }
