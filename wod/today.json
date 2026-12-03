@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-02T08:32:09Z",
+    "at": "2026-12-03T07:39:38Z",
     "confidence": 0.45,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations",
-      "warm up '/' line read as per-set rotation (instep stretch + rotation / samson stretch / down dog & seal, one per set)",
-      "prehab: no sets stated and 5min / 40s cycle is not whole (7.5) -> interval rounds null",
-      "strength: 'back off set' is a backoff segment of the heavy complex block (chain then); every 30sec x 10 = emom 30s x 10; @85% of complex (pctOf 'complex')",
-      "strength: '1squat snatch' read as 1 squat snatch (missing space)",
-      "metcon: for time, capSec null (no cap stated); 18min is block window",
-      "metcon '40 weighted sit ups 20/15' read as pair 20/15 kg",
-      "scale mapped loads first (30/20 -> OHS 40/30, 40/30 -> OHS 60/45), then frontsquats -> overhead squat, sit ups -> weighted sit up",
+      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
+      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
+      "strength/skill: '5 rounds / 2min on/1min off' = interval 120s+60s x 5 (15min of 20min block); unnumbered list = circuit inside each on-window; 'max double unders in remaining time' = max reps in remaining",
+      "'double unders 3/4' read as series tag 3/4 (focus double unders), not a load",
+      "unknown movement: 'double db suitecase lunges' -> custom:double db suitcase lunge (typo 'suitecase' kept verbatim in text)",
+      "strength/skill scale 'less lunges, box jump overs, ...': 'box jump overs' read as 'less box jump overs' (ambiguous); double unders -> double under practice, single unders",
+      "metcon: one for-time clock, three 2-round parts chained with 2min rest (restAfterSec 120); capSec null (no cap stated); 20min is block window",
+      "metcon '10 double db burpees 22,5/15' read as pair 22.5/15 kg (dumbbells)",
+      "scale mapped loads in order: 6/4 -> wall balls 9/6, 15/10 -> double db 22,5/15 (hang power clean & jerks + burpees)",
       "no hyrox program published",
-      "unknown movements -> custom: wall squat, barbell roll out, double jump burpee over bar, weighted sit up",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#welovetolift",
+  "hashtag": "#skillskillskill",
   "rpe": "8",
   "flags": [],
   "programs": [
@@ -68,8 +68,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "down-up",
-                        "name": "Down up",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },
@@ -79,7 +79,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "down ups"
+                        "text": "row"
                       }
                     ]
                   },
@@ -89,7 +89,7 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "instep-stretch-rotation",
+                        "id": "custom:instep stretch + rotation",
                         "name": "Instep stretch + rotation",
                         "qty": {
                           "mode": "none"
@@ -98,14 +98,12 @@
                         "load": {
                           "mode": "none"
                         },
-                        "mods": {
-                          "rotation": "perSet"
-                        },
+                        "mods": {},
                         "alternatives": [
-                          "samson stretch",
+                          "sumo squat stretch",
                           "down dog & seal"
                         ],
-                        "text": "instep stretch + rotation/samson stretch/down dog & seal"
+                        "text": "instep stretch + rotation/sumo squat stretch/down dog & seal"
                       }
                     ]
                   }
@@ -119,7 +117,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\ndown ups\ninstep stretch + rotation/samson stretch/down dog & seal"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrow\ninstep stretch + rotation/sumo squat stretch/down dog & seal"
         },
         {
           "ordinal": 2,
@@ -148,7 +146,7 @@
                 "type": "interval",
                 "workSec": 30,
                 "restSec": 10,
-                "rounds": null,
+                "rounds": 6,
                 "stationMode": "rotate"
               },
               "scheme": null,
@@ -161,32 +159,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:wall squat",
-                        "name": "Wall squat",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {
-                          "pauseSec": 2,
-                          "pausePosition": "bottom"
-                        },
-                        "alternatives": [],
-                        "text": "wall squat with 2sec pause in bottom"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "custom:barbell roll out",
-                        "name": "Barbell roll out",
+                        "id": "rower-pike-up",
+                        "name": "Rower pike up",
                         "qty": {
                           "mode": "none"
                         },
@@ -196,7 +170,28 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "barbell roll outs"
+                        "text": "rower pike ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:medball twist",
+                        "name": "Medball twist",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "medball twist"
                       }
                     ]
                   }
@@ -205,50 +200,57 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "30sec on/10sec off"
+              "raw": "3 sets\n30sec on/10sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n30sec on/10sec off\nwall squat with 2sec pause in bottom\nbarbell roll outs"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nrower pike ups\nmedball twist"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "strength",
+          "kind": "skill",
           "tags": [
-            "strength"
+            "strength",
+            "skill"
           ],
-          "label": "strength",
-          "focus": "squat snatch + overhead squat",
+          "label": "strength/skill",
+          "focus": "double unders",
           "name": null,
           "benchmark": false,
           "minutes": 20,
-          "series": null,
+          "series": {
+            "n": 3,
+            "of": 4
+          },
           "cycleNote": null,
           "partner": null,
           "optional": false,
           "bonus": false,
           "segments": [
             {
-              "role": "heavy",
+              "role": "main",
               "chain": null,
               "title": null,
-              "intent": "heavy",
+              "intent": "reps",
               "clock": {
-                "type": "heavy",
-                "windowSec": null,
-                "target": "heavy complex squat snatch + overhead squat"
+                "type": "interval",
+                "workSec": 120,
+                "restSec": 60,
+                "rounds": 5,
+                "stationMode": "circuit"
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "squat-snatch",
-                    "name": "Complex squat snatch + overhead squat",
+                    "id": "custom:double db suitcase lunge",
+                    "name": "Double DB suitcase lunge",
                     "qty": {
-                      "mode": "none"
+                      "mode": "reps",
+                      "value": 10
                     },
                     "perSide": false,
                     "load": {
@@ -256,74 +258,75 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "work up to a heavy complex squat snatch + overhead squat",
-                    "parts": [
-                      {
-                        "id": "squat-snatch",
-                        "name": "Squat snatch",
-                        "reps": null
-                      },
-                      {
-                        "id": "overhead-squat",
-                        "name": "Overhead squat",
-                        "reps": null
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "work up to a heavy complex squat snatch + overhead squat"
-            },
-            {
-              "role": "backoff",
-              "chain": "then",
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "emom",
-                "everySec": 30,
-                "rounds": 10,
-                "alternate": false,
-                "ranges": []
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
+                    "text": "10 double db suitecase lunges @ahap"
+                  },
                   {
-                    "id": "squat-snatch",
-                    "name": "Pause squat snatch",
+                    "id": "box-jump-over",
+                    "name": "Box jump over",
                     "qty": {
                       "mode": "reps",
-                      "value": 1
+                      "value": 10
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pct",
-                      "pct": 85,
-                      "pctOf": "complex"
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 50,
+                      "unit": "cm"
                     },
-                    "mods": {
-                      "pauseSec": 2,
-                      "pausePosition": "bottom"
-                    },
+                    "mods": {},
                     "alternatives": [],
-                    "text": "1squat snatch with 2sec pause in bottom @85% of complex"
+                    "text": "10 box jump overs 60/50"
+                  },
+                  {
+                    "id": "double-under",
+                    "name": "Double under",
+                    "qty": {
+                      "mode": "max",
+                      "remaining": true,
+                      "maxUnit": "reps"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "max double unders in remaining time"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "back off set\nevery 30sec x 10"
+              "raw": "double unders 3/4\n5 rounds\n2min on/1min off"
             }
           ],
-          "scale": [],
-          "notes": [],
-          "raw": "strength (20min)\nwork up to a heavy complex squat snatch + overhead squat\nback off set\nevery 30sec x 10\n1squat snatch with 2sec pause in bottom @85% of complex"
+          "scale": [
+            {
+              "target": "custom:double db suitcase lunge",
+              "options": [
+                "less lunges"
+              ]
+            },
+            {
+              "target": "box-jump-over",
+              "options": [
+                "box jump overs"
+              ]
+            },
+            {
+              "target": "double-under",
+              "options": [
+                "double under practice",
+                "single unders"
+              ]
+            }
+          ],
+          "notes": [
+            "scale less lunges, box jump overs, double under practice, single unders"
+          ],
+          "raw": "strength/skill (20min)\ndouble unders 3/4\n5 rounds\n2min on/1min off\n10 double db suitecase lunges @ahap\n10 box jump overs 60/50\nmax double unders in remaining time\nscale less lunges, box jump overs, double under practice, single unders"
         },
         {
           "ordinal": 4,
@@ -336,7 +339,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 18,
+          "minutes": 20,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -350,7 +353,7 @@
               "intent": "time",
               "clock": {
                 "type": "forTime",
-                "rounds": null,
+                "rounds": 2,
                 "capSec": null,
                 "roundRestSec": null,
                 "eachForTime": false
@@ -360,56 +363,81 @@
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "overhead-squat",
-                    "name": "Overhead squat",
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20/15cal row"
+                  },
+                  {
+                    "id": "wall-ball",
+                    "name": "Wall ball",
                     "qty": {
                       "mode": "reps",
-                      "value": 40
+                      "value": 30
                     },
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 40,
-                      "f": 30,
+                      "m": 9,
+                      "f": 6,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "40 overheadsquats 40/30"
-                  },
+                    "text": "30 wall balls 9/6"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "for time\n2 rounds\n2min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 2,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
                   {
-                    "id": "burpee-over-bar",
-                    "name": "Burpee over bar",
+                    "id": "row",
+                    "name": "Row",
                     "qty": {
-                      "mode": "reps",
-                      "value": 40
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "bw"
+                      "mode": "none"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "40 burpees over bar"
+                    "text": "20/15cal row"
                   },
                   {
-                    "id": "sit-up",
-                    "name": "Sit up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 80
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "bw"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "80 sit ups"
-                  },
-                  {
-                    "id": "overhead-squat",
-                    "name": "Overhead squat",
+                    "id": "custom:double db hang power clean & jerk",
+                    "name": "Double DB hang power clean & jerk",
                     "qty": {
                       "mode": "reps",
                       "value": 20
@@ -417,85 +445,97 @@
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 60,
-                      "f": 45,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20 overheadsquats 60/45"
-                  },
-                  {
-                    "id": "custom:double jump burpee over bar",
-                    "name": "Double jump burpee over bar",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 20
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "bw"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20 double jump burpee over bar"
-                  },
-                  {
-                    "id": "custom:weighted sit up",
-                    "name": "Weighted sit up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 40
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 20,
+                      "m": 22.5,
                       "f": 15,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "40 weighted sit ups 20/15"
+                    "text": "20 double db hang power clean & jerks 22,5/15"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "2 rounds\n2min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 2,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20/15cal row"
+                  },
+                  {
+                    "id": "custom:double db burpee",
+                    "name": "Double DB burpee",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 double db burpees 22,5/15"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "for time"
+              "raw": "2 rounds"
             }
           ],
           "scale": [
             {
-              "target": "overhead-squat 40/30",
+              "target": "wall-ball 9/6",
               "options": [
-                "30/20"
+                "6/4"
               ]
             },
             {
-              "target": "overhead-squat 60/45",
+              "target": "load 22,5/15",
               "options": [
-                "40/30"
-              ]
-            },
-            {
-              "target": "overhead-squat",
-              "options": [
-                "frontsquats"
-              ]
-            },
-            {
-              "target": "custom:weighted sit up",
-              "options": [
-                "sit ups"
+                "15/10"
               ]
             }
           ],
           "notes": [
-            "scale 30/20, 40/30, frontsquats, sit ups"
+            "scale 6/4, 15/10"
           ],
-          "raw": "metcon (18min)\nfor time\n40 overheadsquats 40/30\n40 burpees over bar\n80 sit ups\n20 overheadsquats 60/45\n20 double jump burpee over bar\n40 weighted sit ups 20/15\nscale 30/20, 40/30, frontsquats, sit ups\n#welovetolift\nrpe8"
+          "raw": "metcon (20min)\nfor time\n2 rounds\n20/15cal row\n30 wall balls 9/6\n2min rest\n2 rounds\n20/15cal row\n20 double db hang power clean & jerks 22,5/15\n2min rest\n2 rounds\n20/15cal row\n10 double db burpees 22,5/15\nscale 6/4, 15/10\n#skillskillskill\nrpe8"
         }
       ]
     }
