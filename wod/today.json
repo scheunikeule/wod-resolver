@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-03T07:39:38Z",
+    "at": "2026-12-04T07:38:39Z",
     "confidence": 0.45,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
-      "strength/skill: '5 rounds / 2min on/1min off' = interval 120s+60s x 5 (15min of 20min block); unnumbered list = circuit inside each on-window; 'max double unders in remaining time' = max reps in remaining",
-      "'double unders 3/4' read as series tag 3/4 (focus double unders), not a load",
-      "unknown movement: 'double db suitecase lunges' -> custom:double db suitcase lunge (typo 'suitecase' kept verbatim in text)",
-      "strength/skill scale 'less lunges, box jump overs, ...': 'box jump overs' read as 'less box jump overs' (ambiguous); double unders -> double under practice, single unders",
-      "metcon: one for-time clock, three 2-round parts chained with 2min rest (restAfterSec 120); capSec null (no cap stated); 20min is block window",
-      "metcon '10 double db burpees 22,5/15' read as pair 22.5/15 kg (dumbbells)",
-      "scale mapped loads in order: 6/4 -> wall balls 9/6, 15/10 -> double db 22,5/15 (hang power clean & jerks + burpees)",
+      "warm up 'dynamic warm up' has no structure: clock none",
+      "rounds derived: prehab 6 = 3 sets x 2 stations",
+      "strength: 5 sets of backsquat 5 reps @76% superset with 10 alt db step ups @ahap, 2min rest between sets (sets clock, 2 rows)",
+      "strength: 'alt db step ups' 10 = total alternating reps; no box height or db load stated",
+      "metcon: for time 21-15-9 (descending scheme on hang power cleans + pull ups); capSec null (no cap stated); 15min is block window",
+      "metcon '8 wall walk b/w sets' = betweenSets rider (8 wall walks after the 21 and the 15)",
+      "metcon 'hang power cleans 50/35' = barbell pair 50/35 kg",
+      "scale mapped loads first (35/25 -> hang power clean), then ring rows -> pull up",
       "no hyrox program published",
+      "unknown movements -> custom: dynamic warm up, barbell roll out, nose to wall handstand hold, alt db step up, wall walk",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#skillskillskill",
+  "hashtag": "#legslegslegs",
   "rpe": "8",
   "flags": [],
   "programs": [
@@ -52,72 +52,37 @@
               "title": null,
               "intent": null,
               "clock": {
-                "type": "interval",
-                "workSec": 45,
-                "restSec": 15,
-                "rounds": 6,
-                "stationMode": "rotate"
+                "type": "none"
               },
               "scheme": null,
               "work": {
-                "mode": "stations",
-                "stations": [
+                "mode": "rows",
+                "rows": [
                   {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "row",
-                        "name": "Row",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "row"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "custom:instep stretch + rotation",
-                        "name": "Instep stretch + rotation",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [
-                          "sumo squat stretch",
-                          "down dog & seal"
-                        ],
-                        "text": "instep stretch + rotation/sumo squat stretch/down dog & seal"
-                      }
-                    ]
+                    "id": "custom:dynamic warm up",
+                    "name": "Dynamic warm up",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "dynamic warm up"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n45sec on/15sec off"
+              "raw": "dynamic warm up"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrow\ninstep stretch + rotation/sumo squat stretch/down dog & seal"
+          "raw": "warm up (6min)\ndynamic warm up"
         },
         {
           "ordinal": 2,
@@ -159,8 +124,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "rower-pike-up",
-                        "name": "Rower pike up",
+                        "id": "custom:barbell roll out",
+                        "name": "Barbell roll out",
                         "qty": {
                           "mode": "none"
                         },
@@ -170,7 +135,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "rower pike ups"
+                        "text": "barbell roll outs"
                       }
                     ]
                   },
@@ -180,8 +145,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:medball twist",
-                        "name": "Medball twist",
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -191,7 +156,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "medball twist"
+                        "text": "nose to wall handstand hold"
                       }
                     ]
                   }
@@ -205,138 +170,17 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nrower pike ups\nmedball twist"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell roll outs\nnose to wall handstand hold"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "skill",
+          "kind": "strength",
           "tags": [
-            "strength",
-            "skill"
+            "strength"
           ],
-          "label": "strength/skill",
-          "focus": "double unders",
-          "name": null,
-          "benchmark": false,
-          "minutes": 20,
-          "series": {
-            "n": 3,
-            "of": 4
-          },
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": "reps",
-              "clock": {
-                "type": "interval",
-                "workSec": 120,
-                "restSec": 60,
-                "rounds": 5,
-                "stationMode": "circuit"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "custom:double db suitcase lunge",
-                    "name": "Double DB suitcase lunge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 10
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "ahap"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "10 double db suitecase lunges @ahap"
-                  },
-                  {
-                    "id": "box-jump-over",
-                    "name": "Box jump over",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 10
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 60,
-                      "f": 50,
-                      "unit": "cm"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "10 box jump overs 60/50"
-                  },
-                  {
-                    "id": "double-under",
-                    "name": "Double under",
-                    "qty": {
-                      "mode": "max",
-                      "remaining": true,
-                      "maxUnit": "reps"
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "max double unders in remaining time"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "double unders 3/4\n5 rounds\n2min on/1min off"
-            }
-          ],
-          "scale": [
-            {
-              "target": "custom:double db suitcase lunge",
-              "options": [
-                "less lunges"
-              ]
-            },
-            {
-              "target": "box-jump-over",
-              "options": [
-                "box jump overs"
-              ]
-            },
-            {
-              "target": "double-under",
-              "options": [
-                "double under practice",
-                "single unders"
-              ]
-            }
-          ],
-          "notes": [
-            "scale less lunges, box jump overs, double under practice, single unders"
-          ],
-          "raw": "strength/skill (20min)\ndouble unders 3/4\n5 rounds\n2min on/1min off\n10 double db suitecase lunges @ahap\n10 box jump overs 60/50\nmax double unders in remaining time\nscale less lunges, box jump overs, double under practice, single unders"
-        },
-        {
-          "ordinal": 4,
-          "letter": null,
-          "kind": "metcon",
-          "tags": [
-            "metcon"
-          ],
-          "label": "metcon",
-          "focus": null,
+          "label": "strength",
+          "focus": "backsquats",
           "name": null,
           "benchmark": false,
           "minutes": 20,
@@ -350,192 +194,193 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": "time",
+              "intent": null,
               "clock": {
-                "type": "forTime",
-                "rounds": 2,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
+                "type": "sets",
+                "sets": 5,
+                "reps": 5,
+                "restSec": 120,
+                "restBetweenRepsSec": null,
+                "groups": []
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "row",
-                    "name": "Row",
-                    "qty": {
-                      "mode": "cal",
-                      "value": 20,
-                      "f": 15
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20/15cal row"
-                  },
-                  {
-                    "id": "wall-ball",
-                    "name": "Wall ball",
+                    "id": "back-squat",
+                    "name": "Back squat",
                     "qty": {
                       "mode": "reps",
-                      "value": 30
+                      "value": 5
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pair",
-                      "m": 9,
-                      "f": 6,
-                      "unit": "kg"
+                      "mode": "pct",
+                      "pct": 76,
+                      "pctOf": "1rm"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "30 wall balls 9/6"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": 120,
-              "raw": "for time\n2 rounds\n2min rest"
-            },
-            {
-              "role": "main",
-              "chain": "rest",
-              "title": null,
-              "intent": "time",
-              "clock": {
-                "type": "forTime",
-                "rounds": 2,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "row",
-                    "name": "Row",
-                    "qty": {
-                      "mode": "cal",
-                      "value": 20,
-                      "f": 15
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20/15cal row"
+                    "text": "5 reps @76%"
                   },
                   {
-                    "id": "custom:double db hang power clean & jerk",
-                    "name": "Double DB hang power clean & jerk",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 20
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20 double db hang power clean & jerks 22,5/15"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": 120,
-              "raw": "2 rounds\n2min rest"
-            },
-            {
-              "role": "main",
-              "chain": "rest",
-              "title": null,
-              "intent": "time",
-              "clock": {
-                "type": "forTime",
-                "rounds": 2,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "row",
-                    "name": "Row",
-                    "qty": {
-                      "mode": "cal",
-                      "value": 20,
-                      "f": 15
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20/15cal row"
-                  },
-                  {
-                    "id": "custom:double db burpee",
-                    "name": "Double DB burpee",
+                    "id": "custom:alt db step up",
+                    "name": "Alt DB step up",
                     "qty": {
                       "mode": "reps",
                       "value": 10
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
+                      "mode": "ahap"
                     },
-                    "mods": {},
+                    "mods": {
+                      "alternating": true
+                    },
                     "alternatives": [],
-                    "text": "10 double db burpees 22,5/15"
+                    "text": "10 alt db step ups @ahap"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "2 rounds"
+              "raw": "backsquats\n5 sets\n5 reps @76%\n10 alt db step ups @ahap\n2min rest"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "strength (20min)\nbacksquats\n5 sets\n5 reps @76%\n10 alt db step ups @ahap\n2min rest"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 15,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  21,
+                  15,
+                  9
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "hang-power-clean",
+                    "name": "Hang power clean",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 50,
+                      "f": 35,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "hang power cleans 50/35"
+                  },
+                  {
+                    "id": "pull-up",
+                    "name": "Pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "pull ups"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "betweenSets",
+                  "everySec": null,
+                  "text": "8 wall walk b/w sets",
+                  "items": [
+                    {
+                      "id": "custom:wall walk",
+                      "name": "Wall walk",
+                      "qty": {
+                        "mode": "reps",
+                        "value": 8
+                      },
+                      "perSide": false,
+                      "load": {
+                        "mode": "bw"
+                      },
+                      "mods": {},
+                      "alternatives": [],
+                      "text": "8 wall walk"
+                    }
+                  ]
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time\n21-15-9 reps"
             }
           ],
           "scale": [
             {
-              "target": "wall-ball 9/6",
+              "target": "hang-power-clean",
               "options": [
-                "6/4"
+                "35/25"
               ]
             },
             {
-              "target": "load 22,5/15",
+              "target": "pull-up",
               "options": [
-                "15/10"
+                "ring rows"
               ]
             }
           ],
           "notes": [
-            "scale 6/4, 15/10"
+            "scale 35/25, ring rows"
           ],
-          "raw": "metcon (20min)\nfor time\n2 rounds\n20/15cal row\n30 wall balls 9/6\n2min rest\n2 rounds\n20/15cal row\n20 double db hang power clean & jerks 22,5/15\n2min rest\n2 rounds\n20/15cal row\n10 double db burpees 22,5/15\nscale 6/4, 15/10\n#skillskillskill\nrpe8"
+          "raw": "metcon (15min)\nfor time\n21-15-9 reps\nhang power cleans 50/35\npull ups\n8 wall walk b/w sets\nscale 35/25, ring rows\n#legslegslegs\nrpe8"
         }
       ]
     }
