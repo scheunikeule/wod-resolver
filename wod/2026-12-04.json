@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-04",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-04T08:31:39Z",
+    "confidence": 0.5,
+    "issues": [
+      "rounds derived: prehab 6 = 3 sets x 2 stations",
+      "warm up 'dynamic warm up' has no structure: clock none",
+      "strength: 'backsquats' is the block focus (lift name line); 5 sets x 5 reps @76%, '2min rest' = restSec 120",
+      "strength: '10 alt db step ups @ahap' read as superset row done inside each of the 5 sets (load ahap)",
+      "metcon: for time 21-15-9 descending scheme applies to hang power cleans + pull ups; capSec null (no cap stated); 15min is block window",
+      "metcon: '8 wall walk b/w sets' read as betweenSets rider (8 wall walks between the 21/15/9 sets)",
+      "scale mapped loads first (35/25 -> hang power clean 50/35), then ring rows -> pull ups",
+      "no hyrox program published",
+      "unknown movements -> custom: dynamic warm up, barbell roll out, nose to wall handstand hold",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#legslegslegs",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "none"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:dynamic warm up",
+                    "name": "Dynamic warm up",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "dynamic warm up"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "dynamic warm up"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\ndynamic warm up"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:barbell roll out",
+                        "name": "Barbell roll out",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "barbell roll outs"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "nose to wall handstand hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell roll outs\nnose to wall handstand hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "strength",
+          "tags": [
+            "strength"
+          ],
+          "label": "strength",
+          "focus": "back squat",
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "sets",
+                "sets": 5,
+                "reps": 5,
+                "restSec": 120,
+                "restBetweenRepsSec": null,
+                "groups": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "back-squat",
+                    "name": "Back squat",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 5
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pct",
+                      "pct": 76,
+                      "pctOf": "1rm"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "5 reps @76%"
+                  },
+                  {
+                    "id": "step-up",
+                    "name": "Alt DB step up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 alt db step ups @ahap"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "backsquats\n5 sets\n5 reps @76%\n2min rest"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "strength (20min)\nbacksquats\n5 sets\n5 reps @76%\n10 alt db step ups @ahap\n2min rest"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 15,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  21,
+                  15,
+                  9
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "hang-power-clean",
+                    "name": "Hang power clean",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 50,
+                      "f": 35,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "hang power cleans 50/35"
+                  },
+                  {
+                    "id": "pull-up",
+                    "name": "Pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "pull ups"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "betweenSets",
+                  "everySec": null,
+                  "text": "8 wall walk b/w sets",
+                  "items": [
+                    {
+                      "id": "wall-walk",
+                      "name": "Wall walk",
+                      "qty": {
+                        "mode": "reps",
+                        "value": 8
+                      },
+                      "perSide": false,
+                      "load": {
+                        "mode": "none"
+                      },
+                      "mods": {},
+                      "alternatives": [],
+                      "text": "8 wall walk"
+                    }
+                  ]
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time\n21-15-9 reps"
+            }
+          ],
+          "scale": [
+            {
+              "target": "hang-power-clean",
+              "options": [
+                "35/25"
+              ]
+            },
+            {
+              "target": "pull-up",
+              "options": [
+                "ring rows"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 35/25, ring rows"
+          ],
+          "raw": "metcon (15min)\nfor time\n21-15-9 reps\nhang power cleans 50/35\npull ups\n8 wall walk b/w sets\nscale 35/25, ring rows\n#legslegslegs\nrpe8"
+        }
+      ]
+    }
+  ]
+}
