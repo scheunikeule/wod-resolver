@@ -1,519 +1,767 @@
 {
- "date": "2026-12-06",
- "source": "feed",
- "schema": 1,
- "resolver": {
-  "by": "claude-nightly",
-  "at": "2026-12-06T07:38:49Z",
-  "confidence": 0.55,
-  "issues": [
-   "rounds derived: warm up 6 = 3sets x 2 stations",
-   "rounds derived: prehab 6 = 3sets x 2 stations",
-   "rounds derived: conditioning 6 = 1 pass x 6 numbered stations (no pass count in text; same shape as 2026-11-01)",
-   "conditioning stations: unnumbered lines under each number read as fixed work in sequence inside one 10min on-window (no '+', no a)/b))",
-   "conditioning 'in teams of two': split of work between partners not stated — partner.mode teams, note verbatim",
-   "warm up '/' line read as per-set rotation (alternatives list the other sets' movements)",
-   "unknown movements -> custom: down up",
-   "no hashtag / rpe line in the text; no hyrox program published",
-   "movement ids unverified: prompt/catalog.json absent in repo"
-  ]
- },
- "hashtag": null,
- "rpe": null,
- "flags": [],
- "programs": [
-  {
-   "name": "class",
-   "title": null,
-   "blocks": [
+  "date": "2026-12-07",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-07T07:38:58Z",
+    "confidence": 0.65,
+    "issues": [
+      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations (class and hyrox)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "metcon Bradshaw benchmark: no 'for time' line in text; forTime inferred from '10 rounds' benchmark; capSec 2100 from metcon (35min) per 2026-10-29 fixture",
+      "scale '60/40' mapped to deadlift 102/70; 'elevated hspu, hand release push ups' -> handstand push up; 'ring rows' -> pull up; 'single unders (x2)' -> double under",
+      "hyrox conditioning: three 12min amraps; '2min rest' lines modelled as restAfterSec 120, next segment chained 'rest'",
+      "unknown movements -> custom: nose to wall handstand hold, medball hollow hold, burpee over sandbag, burpee over kb, burpee over medball",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#benchmark",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
     {
-     "ordinal": 1,
-     "letter": null,
-     "kind": "warmup",
-     "tags": [
-      "warmup"
-     ],
-     "label": "warm up",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": null,
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 45,
-        "restSec": 15,
-        "rounds": 6,
-        "stationMode": "rotate"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "stations",
-        "stations": [
-         {
-          "n": 1,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "custom:down up",
-            "name": "Down up",
-            "qty": {
-             "mode": "none"
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "single-under",
+                        "name": "Single under",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "rope jumps"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "instep-stretch-rotation",
+                        "name": "Instep stretch + rotation",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "sumo squat stretch",
+                          "down dog & seal"
+                        ],
+                        "text": "instep stretch + rotation/sumo squat stretch/down dog & seal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrope jumps\ninstep stretch + rotation/sumo squat stretch/down dog & seal"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "good-morning",
+                        "name": "Good morning",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "implement"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "barbell good morning"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "nose to wall handstand hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell good morning\nnose to wall handstand hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": "Bradshaw",
+          "benchmark": true,
+          "minutes": 35,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 10,
+                "capSec": 2100,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "handstand-push-up",
+                    "name": "Handstand push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 3
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "3 handstand push ups"
+                  },
+                  {
+                    "id": "deadlift",
+                    "name": "Deadlift",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 6
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 102,
+                      "f": 70,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "6 deadlifts 102/70"
+                  },
+                  {
+                    "id": "pull-up",
+                    "name": "Pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 pull ups"
+                  },
+                  {
+                    "id": "double-under",
+                    "name": "Double under",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 24
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "24 double unders"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": 2100,
+              "restAfterSec": null,
+              "raw": "benchmark\n\"Bradshaw\"\n10 rounds"
+            }
+          ],
+          "scale": [
+            {
+              "target": "deadlift",
+              "options": [
+                "60/40"
+              ]
             },
-            "perSide": false,
-            "load": {
-             "mode": "none"
+            {
+              "target": "handstand-push-up",
+              "options": [
+                "elevated hspu",
+                "hand release push ups"
+              ]
             },
-            "mods": {},
-            "alternatives": [],
-            "text": "down ups"
-           }
-          ]
-         },
-         {
-          "n": 2,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "samson-stretch",
-            "name": "Samson stretch",
-            "qty": {
-             "mode": "none"
+            {
+              "target": "pull-up",
+              "options": [
+                "ring rows"
+              ]
             },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [
-             "lateral squat stretch",
-             "instep stretch+rotation"
-            ],
-            "text": "samson stretch/lateral squat stretch/instep stretch+rotation"
-           }
-          ]
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3sets\n45sec on/15sec off"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "warm up\n3sets\n45sec on/15sec off\ndown ups\nsamson stretch/lateral squat stretch/instep stretch+rotation"
+            {
+              "target": "double-under",
+              "options": [
+                "single unders (x2)"
+              ]
+            }
+          ],
+          "notes": [
+            "scale elevated hspu, hand release push ups, 60/40, ring rows, single unders (x2)"
+          ],
+          "raw": "metcon (35min)\nbenchmark\n\"Bradshaw\"\n10 rounds\n3 handstand push ups\n6 deadlifts 102/70\n12 pull ups\n24 double unders\nscale elevated hspu, hand release push ups, 60/40, ring rows, single unders (x2)\n#benchmark\nrpe8"
+        }
+      ]
     },
     {
-     "ordinal": 2,
-     "letter": null,
-     "kind": "prehab",
-     "tags": [
-      "prehab"
-     ],
-     "label": "prehab",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": null,
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 30,
-        "restSec": 10,
-        "rounds": 6,
-        "stationMode": "rotate"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "stations",
-        "stations": [
-         {
-          "n": 1,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "plank-hold",
-            "name": "Plank hold",
-            "qty": {
-             "mode": "none"
+      "name": "hyrox",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "erg",
+                        "name": "Erg (choice)",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "row",
+                          "ski"
+                        ],
+                        "text": "bike/row/ski"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "sumo squat stretch",
+                          "handwalk+push up"
+                        ],
+                        "text": "samson stretch/sumo squat stretch/handwalk+push up"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up\n3sets\n45sec on/15sec off\nbike/row/ski\nsamson stretch/sumo squat stretch/handwalk+push up"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "kb-pass-through",
+                        "name": "KB pass through",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "implement"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "kb pass through"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:medball hollow hold",
+                        "name": "Medball hollow hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "implement"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "medball hollow hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab\n3sets\n30sec on/10sec off\nkb pass through\nmedball hollow hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "conditioning",
+          "tags": [
+            "conditioning"
+          ],
+          "label": "conditioning",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 720,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "bike",
+                    "name": "Bike",
+                    "qty": {
+                      "mode": "m",
+                      "value": 1000,
+                      "f": 800
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "1000/800m bike"
+                  },
+                  {
+                    "id": "sandbag-lunge",
+                    "name": "Alt sandbag lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 30
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 30,
+                      "f": 20,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "30 alt sandbag lunges 30/20"
+                  },
+                  {
+                    "id": "custom:burpee over sandbag",
+                    "name": "Burpee over sandbag",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 burpees over sandbag"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "amrap 12min\n1000/800m bike\n30 alt sandbag lunges 30/20\n10 burpees over sandbag\n2min rest"
             },
-            "perSide": false,
-            "load": {
-             "mode": "none"
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 720,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "m",
+                      "value": 500,
+                      "f": 400
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "500/400m row"
+                  },
+                  {
+                    "id": "double-kb-farmers-carry",
+                    "name": "Double KB farmers carry",
+                    "qty": {
+                      "mode": "m",
+                      "value": 80
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 32,
+                      "f": 24,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "80m double kb farmers carry 32/24"
+                  },
+                  {
+                    "id": "custom:burpee over kb",
+                    "name": "Burpee over KB",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 burpees over kb"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "amrap 12min\n500/400m row\n80m double kb farmers carry 32/24\n10 burpees over kb\n2min rest"
             },
-            "mods": {},
-            "alternatives": [],
-            "text": "plank hold"
-           }
-          ]
-         },
-         {
-          "n": 2,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "tuck-up",
-            "name": "Tuck up",
-            "qty": {
-             "mode": "none"
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "tuck ups"
-           }
-          ]
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3sets\n30sec on/10sec off"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "prehab\n3sets\n30sec on/10sec off\nplank hold\ntuck ups"
-    },
-    {
-     "ordinal": 3,
-     "letter": null,
-     "kind": "conditioning",
-     "tags": [
-      "conditioning"
-     ],
-     "label": "conditioning",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": {
-      "mode": "teams",
-      "note": "in teams of two"
-     },
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 600,
-        "restSec": 120,
-        "rounds": 6,
-        "stationMode": "rotate"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "stations",
-        "stations": [
-         {
-          "n": 1,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "ski",
-            "name": "Ski",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m ski"
-           },
-           {
-            "id": "wall-ball",
-            "name": "Wall Ball",
-            "qty": {
-             "mode": "reps",
-             "value": 40
-            },
-            "perSide": false,
-            "load": {
-             "mode": "pair",
-             "m": 9,
-             "f": 6,
-             "unit": "kg"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "40 wall balls 9/6"
-           }
-          ]
-         },
-         {
-          "n": 2,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "row",
-            "name": "Row",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m row"
-           },
-           {
-            "id": "burpee-broad-jump",
-            "name": "Burpee broad jump",
-            "qty": {
-             "mode": "m",
-             "value": 40
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "40m burpee broad jumps"
-           }
-          ]
-         },
-         {
-          "n": 3,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "bike",
-            "name": "Bike",
-            "qty": {
-             "mode": "m",
-             "value": 1200,
-             "f": 1000
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "1200/1000m bike"
-           },
-           {
-            "id": "sled-push",
-            "name": "Sled Push",
-            "qty": {
-             "mode": "m",
-             "value": 80
-            },
-            "perSide": false,
-            "load": {
-             "mode": "pair",
-             "m": 100,
-             "f": 80,
-             "unit": "kg"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "80m sled push 100/80"
-           }
-          ]
-         },
-         {
-          "n": 4,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "ski",
-            "name": "Ski",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m ski"
-           },
-           {
-            "id": "sandbag-lunge",
-            "name": "Sandbag lunge",
-            "qty": {
-             "mode": "m",
-             "value": 40
-            },
-            "perSide": false,
-            "load": {
-             "mode": "pair",
-             "m": 30,
-             "f": 20,
-             "unit": "kg"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "40m sandbag lunges 30/20"
-           }
-          ]
-         },
-         {
-          "n": 5,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "row",
-            "name": "Row",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m row"
-           },
-           {
-            "id": "kb-farmers-carry",
-            "name": "KB farmers carry",
-            "qty": {
-             "mode": "m",
-             "value": 80
-            },
-            "perSide": false,
-            "load": {
-             "mode": "pair",
-             "m": 24,
-             "f": 16,
-             "unit": "kg"
-            },
-            "mods": {
-             "double": true
-            },
-            "alternatives": [],
-            "text": "80m double kb farmers carry 24/16"
-           }
-          ]
-         },
-         {
-          "n": 6,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "bike",
-            "name": "Bike",
-            "qty": {
-             "mode": "m",
-             "value": 1000,
-             "f": 800
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "1000/800m bike"
-           },
-           {
-            "id": "ski",
-            "name": "Ski",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m ski"
-           },
-           {
-            "id": "row",
-            "name": "Row",
-            "qty": {
-             "mode": "m",
-             "value": 500,
-             "f": 400
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "500/400m row"
-           }
-          ]
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "10min on/2min off"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "conditioning\nin teams of two\n10min on/2min off\n1.\n500/400m ski\n40 wall balls 9/6\n2.\n500/400m row\n40m burpee broad jumps\n3.\n1200/1000m bike\n80m sled push 100/80\n4.\n500/400m ski\n40m sandbag lunges 30/20\n5.\n500/400m row\n80m double kb farmers carry 24/16\n6.\n1000/800m bike\n500/400m ski\n500/400m row"
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 720,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "ski",
+                    "name": "Ski",
+                    "qty": {
+                      "mode": "m",
+                      "value": 500,
+                      "f": 400
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "500/400m ski"
+                  },
+                  {
+                    "id": "wall-ball",
+                    "name": "Wall ball",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 30
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 9,
+                      "f": 6,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "30 wall balls 9/6"
+                  },
+                  {
+                    "id": "custom:burpee over medball",
+                    "name": "Burpee over medball",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 burpees over medball"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "amrap 12min\n500/400m ski\n30 wall balls 9/6\n10 burpees over medball"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "conditioning"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
