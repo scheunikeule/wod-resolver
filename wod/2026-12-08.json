@@ -1,0 +1,777 @@
+{
+  "date": "2026-12-08",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-08T07:39:04Z",
+    "confidence": 0.55,
+    "issues": [
+      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations (class and hyrox)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "strength: 'back off set' is a backoff segment of the heavy overhead squat block (chain then); e2mom x 5 = emom 120s x 5; complex split into parts 3 push jerks + 2 overhead squats",
+      "strength: '@70%' reference not stated (likely today's heavy) -> pctOf null",
+      "metcon: emom x 15 rotating 3 numbered stations (5 passes); rep ranges 6-8 / 10-12 / 12-14 kept as qty.range",
+      "scale '15/10' mapped as load scale for the 22,5/15 db movements",
+      "hyrox conditioning: every 5min x 8 = emom 300s x 8, 2 rotating stations; unnumbered lines '1000/800m bike' and '250/200m row' bundled into the preceding numbered station",
+      "unknown movements -> custom: wall squat, double db side bend",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#overheadsquats",
+  "rpe": "7",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "step-up",
+                        "name": "Step up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "step ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "sumo-squat-stretch",
+                        "name": "Sumo squat stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "lateral squat stretch",
+                          "down dog & seal"
+                        ],
+                        "text": "sumo squat stretch/lateral squat stretch/down dog & seal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nstep ups\nsumo squat stretch/lateral squat stretch/down dog & seal"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:wall squat",
+                        "name": "Wall squat",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {
+                          "pauseSec": 2,
+                          "pausePosition": "bottom"
+                        },
+                        "alternatives": [],
+                        "text": "wall squats with 2sec pause in bottom"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:double db side bend",
+                        "name": "Double DB side bend",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "implement"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "double db side bends"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nwall squats with 2sec pause in bottom\ndouble db side bends"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "strength",
+          "tags": [
+            "strength"
+          ],
+          "label": "strength",
+          "focus": "overhead squat",
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "heavy",
+              "chain": null,
+              "title": null,
+              "intent": "heavy",
+              "clock": {
+                "type": "heavy",
+                "windowSec": null,
+                "target": "heavy overhead squat"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "overhead-squat",
+                    "name": "Overhead squat",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "work up to a heavy overhead squat"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "work up to a heavy overhead squat"
+            },
+            {
+              "role": "backoff",
+              "chain": "then",
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 120,
+                "rounds": 5,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "push-jerk",
+                    "name": "Complex behind the neck push jerk + overhead squat",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pct",
+                      "pct": 70,
+                      "pctOf": null
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "3 behind the neck push jerks + 2 overhead squats @70%",
+                    "parts": [
+                      {
+                        "id": "push-jerk",
+                        "name": "Behind the neck push jerk",
+                        "reps": 3
+                      },
+                      {
+                        "id": "overhead-squat",
+                        "name": "Overhead squat",
+                        "reps": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "back off set\ne2mom x 5"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "strength (20min)\nwork up to a heavy overhead squat\nback off set\ne2mom x 5\n3 behind the neck push jerks + 2 overhead squats @70%"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 15,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 60,
+                "rounds": 15,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "db-hang-power-snatch",
+                        "name": "Double DB hang power snatch",
+                        "qty": {
+                          "mode": "reps",
+                          "value": null,
+                          "range": [
+                            6,
+                            8
+                          ]
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "pair",
+                          "m": 22.5,
+                          "f": 15,
+                          "unit": "kg"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. 6-8 double db hang power snatches 22,5/15"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "db-front-rack-lunge",
+                        "name": "Alt double DB front rack lunge",
+                        "qty": {
+                          "mode": "reps",
+                          "value": null,
+                          "range": [
+                            10,
+                            12
+                          ]
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "pair",
+                          "m": 22.5,
+                          "f": 15,
+                          "unit": "kg"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. 10-12 alt double db frontrack lunges 22,5/15"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "box-jump-over",
+                        "name": "Box jump over",
+                        "qty": {
+                          "mode": "reps",
+                          "value": null,
+                          "range": [
+                            12,
+                            14
+                          ]
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "pair",
+                          "m": 60,
+                          "f": 50,
+                          "unit": "cm"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. 12-14 box jump overs 60/50"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "emom x 15"
+            }
+          ],
+          "scale": [
+            {
+              "target": "load",
+              "options": [
+                "scale 15/10"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 15/10"
+          ],
+          "raw": "metcon (15min)\nemom x 15\n1. 6-8 double db hang power snatches 22,5/15\n2. 10-12 alt double db frontrack lunges 22,5/15\n3. 12-14 box jump overs 60/50\nscale 15/10\n#overheadsquats\nrpe7"
+        }
+      ]
+    },
+    {
+      "name": "hyrox",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "erg",
+                        "name": "Erg (choice)",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "bike",
+                          "ski"
+                        ],
+                        "text": "row/bike/ski"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "instep stretch+rotation",
+                          "twisted cross"
+                        ],
+                        "text": "samson stretch/instep stretch+rotation/twisted cross"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up\n3sets\n45sec on/15sec off\nrow/bike/ski\nsamson stretch/instep stretch+rotation/twisted cross"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "rower-pike-up",
+                        "name": "Rower pike up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "rower pike ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "hollow hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab\n3sets\n30sec on/10sec off\nrower pike ups\nhollow hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "conditioning",
+          "tags": [
+            "conditioning"
+          ],
+          "label": "conditioning",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 300,
+                "rounds": 8,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "m",
+                          "value": 500,
+                          "f": 400
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. 500/400m row"
+                      },
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "m",
+                          "value": 1000,
+                          "f": 800
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1000/800m bike"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "m",
+                          "value": 500,
+                          "f": 400
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. 500/400m ski"
+                      },
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "m",
+                          "value": 250,
+                          "f": 200
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "250/200m row"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "every 5min x 8"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "conditioning\nevery 5min x 8\n1. 500/400m row\n1000/800m bike\n2. 500/400m ski\n250/200m row"
+        }
+      ]
+    }
+  ]
+}
