@@ -1,21 +1,26 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-09T07:38:54Z",
-    "confidence": 0.75,
+    "at": "2026-12-10T07:38:56Z",
+    "confidence": 0.5,
     "issues": [
       "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line read as per-set rotation (alternatives list the other sets' movements)",
-      "strength: every 2:30min x 5 = emom 150s x 5 with two rows per window (l-sit hold + benchpress); no lift header -> focus/series null; '@83%' pctOf 1rm assumed",
-      "unknown movements -> custom: instep stretch + rotation, l-sit hold on paralettes, burpee over erg",
+      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
+      "'double unders 4/4' read as series tag 4/4 (focus double unders), not a load",
+      "strength/skill: '5 rounds / 2min on/1min off' = interval 120s+60s x 5 (15min of 20min block); '3 wall walks + 6 push ups' = bundle split into parts; 'max double unders in remaining time' = max reps in remaining",
+      "'rope jumps' mapped to single-under",
+      "metcon: '20 swings 32/24' read as KB swing pair 32/24 kg; '1min rest' = roundRestSec 60 (rest between rounds); capSec null (no cap stated)",
+      "scale mapped loads in order: 30/20 -> thruster 40/30, 20/12 -> kb swing 32/24",
+      "unknown movement -> custom: nose to wall handstand hold",
+      "no hyrox program published",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#upperbodystrength",
-  "rpe": "8",
+  "hashtag": "#skillskillskill",
+  "rpe": "7",
   "flags": [],
   "programs": [
     {
@@ -62,8 +67,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "row",
-                        "name": "Row",
+                        "id": "single-under",
+                        "name": "Rope jumps",
                         "qty": {
                           "mode": "none"
                         },
@@ -73,7 +78,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "row"
+                        "text": "rope jumps"
                       }
                     ]
                   },
@@ -83,8 +88,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:instep stretch + rotation",
-                        "name": "Instep stretch + rotation",
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
                         "qty": {
                           "mode": "none"
                         },
@@ -94,10 +99,10 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "handwalk + push up",
-                          "twisted cross"
+                          "down dog & seal",
+                          "dynamic bridge"
                         ],
-                        "text": "instep stretch + rotation/handwalk + push up/twisted cross"
+                        "text": "samson stretch/down dog & seal/dynamic bridge"
                       }
                     ]
                   }
@@ -111,7 +116,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrow\ninstep stretch + rotation/handwalk + push up/twisted cross"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrope jumps\nsamson stretch/down dog & seal/dynamic bridge"
         },
         {
           "ordinal": 2,
@@ -153,8 +158,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "rower-pike-up",
-                        "name": "Rower pike up",
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -164,7 +169,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "rower pike ups"
+                        "text": "nose to wall handstand hold"
                       }
                     ]
                   },
@@ -174,8 +179,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "tuck-sit-hang",
-                        "name": "Tuck sit hang",
+                        "id": "kb-twist",
+                        "name": "KB twist",
                         "qty": {
                           "mode": "none"
                         },
@@ -185,7 +190,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "tuck sit hang"
+                        "text": "kb twist"
                       }
                     ]
                   }
@@ -199,21 +204,25 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nrower pike ups\ntuck sit hang"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nnose to wall handstand hold\nkb twist"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "strength",
+          "kind": "skill",
           "tags": [
-            "strength"
+            "strength",
+            "skill"
           ],
-          "label": "strength",
-          "focus": null,
+          "label": "strength/skill",
+          "focus": "double unders",
           "name": null,
           "benchmark": false,
-          "minutes": 18,
-          "series": null,
+          "minutes": 20,
+          "series": {
+            "n": 4,
+            "of": 4
+          },
           "cycleNote": null,
           "partner": null,
           "optional": false,
@@ -223,24 +232,24 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": null,
+              "intent": "reps",
               "clock": {
-                "type": "emom",
-                "everySec": 150,
+                "type": "interval",
+                "workSec": 120,
+                "restSec": 60,
                 "rounds": 5,
-                "alternate": false,
-                "ranges": []
+                "stationMode": "circuit"
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "custom:l-sit hold on paralettes",
-                    "name": "L-sit hold on paralettes",
+                    "id": "wall-walk",
+                    "name": "Wall walk",
                     "qty": {
-                      "mode": "sec",
-                      "value": 30
+                      "mode": "reps",
+                      "value": 3
                     },
                     "perSide": false,
                     "load": {
@@ -248,46 +257,62 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "30sec l-sit hold on paralettes"
+                    "text": "3 wall walks + 6 push ups",
+                    "parts": [
+                      {
+                        "id": "wall-walk",
+                        "name": "Wall walk",
+                        "reps": 3
+                      },
+                      {
+                        "id": "push-up",
+                        "name": "Push up",
+                        "reps": 6
+                      }
+                    ]
                   },
                   {
-                    "id": "bench-press",
-                    "name": "Bench press",
+                    "id": "double-under",
+                    "name": "Double under",
                     "qty": {
-                      "mode": "reps",
-                      "value": 3
+                      "mode": "max",
+                      "remaining": true,
+                      "maxUnit": "reps"
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pct",
-                      "pct": 83,
-                      "pctOf": "1rm"
+                      "mode": "none"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "3 benchpress @83%"
+                    "text": "max double unders in remaining time"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "every 2:30min x 5"
+              "raw": "double unders 4/4\n5 rounds\n2min on/1min off"
             }
           ],
           "scale": [
             {
-              "target": "custom:l-sit hold on paralettes",
+              "target": "push-up",
               "options": [
-                "l-sit on box",
-                "tuck sit hold"
+                "kneeling push ups"
+              ]
+            },
+            {
+              "target": "double-under",
+              "options": [
+                "single unders"
               ]
             }
           ],
           "notes": [
-            "scale l-sit on box, tuck sit hold"
+            "scale kneeling push ups, single unders"
           ],
-          "raw": "strength (18min)\nevery 2:30min x 5\n30sec l-sit hold on paralettes\n3 benchpress @83%\nscale l-sit on box, tuck sit hold"
+          "raw": "strength/skill (20min)\ndouble unders 4/4\n5 rounds\n2min on/1min off\n3 wall walks + 6 push ups\nmax double unders in remaining time\nscale kneeling push ups, single unders"
         },
         {
           "ordinal": 4,
@@ -311,53 +336,60 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": "reps",
+              "intent": "time",
               "clock": {
-                "type": "amrap",
-                "sec": 960,
-                "maxSec": null
+                "type": "forTime",
+                "rounds": 3,
+                "capSec": null,
+                "roundRestSec": 60,
+                "eachForTime": false
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "row",
-                    "name": "Row",
-                    "qty": {
-                      "mode": "cal",
-                      "value": 20,
-                      "f": 15
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20/15cal row"
-                  },
-                  {
-                    "id": "toes-to-bar",
-                    "name": "Toes to bar",
+                    "id": "thruster",
+                    "name": "Thruster",
                     "qty": {
                       "mode": "reps",
                       "value": 20
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "none"
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "20 toes to bar"
+                    "text": "20 thruster 40/30"
                   },
                   {
-                    "id": "custom:burpee over erg",
-                    "name": "Burpee over erg",
+                    "id": "kb-swing",
+                    "name": "KB swing",
                     "qty": {
                       "mode": "reps",
-                      "value": 10
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 32,
+                      "f": 24,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 swings 32/24"
+                  },
+                  {
+                    "id": "sit-up",
+                    "name": "Sit up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 40
                     },
                     "perSide": false,
                     "load": {
@@ -365,28 +397,39 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "10 burpees over erg"
+                    "text": "40 sit ups"
                   }
                 ]
               },
-              "riders": [],
+              "riders": [
+                {
+                  "kind": "restBetweenRounds",
+                  "text": "1min rest"
+                }
+              ],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "amrap 16min"
+              "raw": "3 rounds\nfor time\n1min rest"
             }
           ],
           "scale": [
             {
-              "target": "toes-to-bar",
+              "target": "thruster",
               "options": [
-                "knee raises"
+                "30/20"
+              ]
+            },
+            {
+              "target": "kb-swing",
+              "options": [
+                "20/12"
               ]
             }
           ],
           "notes": [
-            "scale knee raises"
+            "scale 30/20, 20/12"
           ],
-          "raw": "metcon (16min)\namrap 16min\n20/15cal row\n20 toes to bar\n10 burpees over erg\nscale knee raises\n#upperbodystrength\nrpe8"
+          "raw": "metcon (16min)\n3 rounds\nfor time\n20 thruster 40/30\n20 swings 32/24\n40 sit ups\n1min rest\nscale 30/20, 20/12\n#skillskillskill\nrpe7"
         }
       ]
     }

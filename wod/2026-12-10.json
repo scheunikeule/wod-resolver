@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-10",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-10T07:38:56Z",
+    "confidence": 0.5,
+    "issues": [
+      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
+      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
+      "'double unders 4/4' read as series tag 4/4 (focus double unders), not a load",
+      "strength/skill: '5 rounds / 2min on/1min off' = interval 120s+60s x 5 (15min of 20min block); '3 wall walks + 6 push ups' = bundle split into parts; 'max double unders in remaining time' = max reps in remaining",
+      "'rope jumps' mapped to single-under",
+      "metcon: '20 swings 32/24' read as KB swing pair 32/24 kg; '1min rest' = roundRestSec 60 (rest between rounds); capSec null (no cap stated)",
+      "scale mapped loads in order: 30/20 -> thruster 40/30, 20/12 -> kb swing 32/24",
+      "unknown movement -> custom: nose to wall handstand hold",
+      "no hyrox program published",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#skillskillskill",
+  "rpe": "7",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "single-under",
+                        "name": "Rope jumps",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "rope jumps"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "down dog & seal",
+                          "dynamic bridge"
+                        ],
+                        "text": "samson stretch/down dog & seal/dynamic bridge"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrope jumps\nsamson stretch/down dog & seal/dynamic bridge"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "nose to wall handstand hold"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "kb-twist",
+                        "name": "KB twist",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "kb twist"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nnose to wall handstand hold\nkb twist"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "skill",
+          "tags": [
+            "strength",
+            "skill"
+          ],
+          "label": "strength/skill",
+          "focus": "double unders",
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": {
+            "n": 4,
+            "of": 4
+          },
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "interval",
+                "workSec": 120,
+                "restSec": 60,
+                "rounds": 5,
+                "stationMode": "circuit"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "wall-walk",
+                    "name": "Wall walk",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 3
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "3 wall walks + 6 push ups",
+                    "parts": [
+                      {
+                        "id": "wall-walk",
+                        "name": "Wall walk",
+                        "reps": 3
+                      },
+                      {
+                        "id": "push-up",
+                        "name": "Push up",
+                        "reps": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "double-under",
+                    "name": "Double under",
+                    "qty": {
+                      "mode": "max",
+                      "remaining": true,
+                      "maxUnit": "reps"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "max double unders in remaining time"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "double unders 4/4\n5 rounds\n2min on/1min off"
+            }
+          ],
+          "scale": [
+            {
+              "target": "push-up",
+              "options": [
+                "kneeling push ups"
+              ]
+            },
+            {
+              "target": "double-under",
+              "options": [
+                "single unders"
+              ]
+            }
+          ],
+          "notes": [
+            "scale kneeling push ups, single unders"
+          ],
+          "raw": "strength/skill (20min)\ndouble unders 4/4\n5 rounds\n2min on/1min off\n3 wall walks + 6 push ups\nmax double unders in remaining time\nscale kneeling push ups, single unders"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 16,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 3,
+                "capSec": null,
+                "roundRestSec": 60,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 thruster 40/30"
+                  },
+                  {
+                    "id": "kb-swing",
+                    "name": "KB swing",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 32,
+                      "f": 24,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 swings 32/24"
+                  },
+                  {
+                    "id": "sit-up",
+                    "name": "Sit up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 40
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "40 sit ups"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "restBetweenRounds",
+                  "text": "1min rest"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 rounds\nfor time\n1min rest"
+            }
+          ],
+          "scale": [
+            {
+              "target": "thruster",
+              "options": [
+                "30/20"
+              ]
+            },
+            {
+              "target": "kb-swing",
+              "options": [
+                "20/12"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 30/20, 20/12"
+          ],
+          "raw": "metcon (16min)\n3 rounds\nfor time\n20 thruster 40/30\n20 swings 32/24\n40 sit ups\n1min rest\nscale 30/20, 20/12\n#skillskillskill\nrpe7"
+        }
+      ]
+    }
+  ]
+}
