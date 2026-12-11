@@ -1,25 +1,24 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-10T07:38:56Z",
-    "confidence": 0.5,
+    "at": "2026-12-11T08:31:35Z",
+    "confidence": 0.55,
     "issues": [
       "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
-      "'double unders 4/4' read as series tag 4/4 (focus double unders), not a load",
-      "strength/skill: '5 rounds / 2min on/1min off' = interval 120s+60s x 5 (15min of 20min block); '3 wall walks + 6 push ups' = bundle split into parts; 'max double unders in remaining time' = max reps in remaining",
-      "'rope jumps' mapped to single-under",
-      "metcon: '20 swings 32/24' read as KB swing pair 32/24 kg; '1min rest' = roundRestSec 60 (rest between rounds); capSec null (no cap stated)",
-      "scale mapped loads in order: 30/20 -> thruster 40/30, 20/12 -> kb swing 32/24",
-      "unknown movement -> custom: nose to wall handstand hold",
+      "warm up '/' line read as per-set rotation (samson stretch / lateral squat stretch / handwalk + push up, one per set)",
+      "strength: 'back off set' is a backoff segment of the heavy 6rm backrack lunge block (chain then); every 90sec x 5 = emom 90s x 5; @90% of 6rm (pctOf '6rm')",
+      "metcon: '10-1 reps' expanded to descending steps 10..1 (by 1); for time, capSec null (no cap stated); 15min is block window",
+      "metcon: '22,5/15' after double db box step overs read as ♂/♀ db kg (comma decimal, 'double db'), not box height",
+      "scale mapped load first (15/10 -> box step over db 22,5/15), then kneeling push ups / push ups -> double db deficit push up",
       "no hyrox program published",
+      "unknown movements -> custom: samson stretch, double db top of push up hold, double db side bend, double db deficit push up",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#skillskillskill",
+  "hashtag": "#legslegslegs",
   "rpe": "7",
   "flags": [],
   "programs": [
@@ -67,8 +66,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "single-under",
-                        "name": "Rope jumps",
+                        "id": "step-up",
+                        "name": "Step up",
                         "qty": {
                           "mode": "none"
                         },
@@ -78,7 +77,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "rope jumps"
+                        "text": "step ups"
                       }
                     ]
                   },
@@ -88,7 +87,7 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "samson-stretch",
+                        "id": "custom:samson stretch",
                         "name": "Samson stretch",
                         "qty": {
                           "mode": "none"
@@ -99,10 +98,10 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "down dog & seal",
-                          "dynamic bridge"
+                          "lateral squat stretch",
+                          "handwalk + push up"
                         ],
-                        "text": "samson stretch/down dog & seal/dynamic bridge"
+                        "text": "samson stretch/lateral squat stretch/handwalk + push up"
                       }
                     ]
                   }
@@ -116,7 +115,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrope jumps\nsamson stretch/down dog & seal/dynamic bridge"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nstep ups\nsamson stretch/lateral squat stretch/handwalk + push up"
         },
         {
           "ordinal": 2,
@@ -158,8 +157,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:nose to wall handstand hold",
-                        "name": "Nose to wall handstand hold",
+                        "id": "custom:double db top of push up hold",
+                        "name": "Double DB top of push up hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -169,7 +168,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "nose to wall handstand hold"
+                        "text": "double db top of push up hold"
                       }
                     ]
                   },
@@ -179,8 +178,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "kb-twist",
-                        "name": "KB twist",
+                        "id": "custom:double db side bend",
+                        "name": "Double DB side bend",
                         "qty": {
                           "mode": "none"
                         },
@@ -190,7 +189,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "kb twist"
+                        "text": "double db side bends"
                       }
                     ]
                   }
@@ -204,115 +203,106 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nnose to wall handstand hold\nkb twist"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\ndouble db top of push up hold\ndouble db side bends"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "skill",
+          "kind": "strength",
           "tags": [
-            "strength",
-            "skill"
+            "strength"
           ],
-          "label": "strength/skill",
-          "focus": "double unders",
+          "label": "strength",
+          "focus": "backrack lunge",
           "name": null,
           "benchmark": false,
-          "minutes": 20,
-          "series": {
-            "n": 4,
-            "of": 4
-          },
+          "minutes": 18,
+          "series": null,
           "cycleNote": null,
           "partner": null,
           "optional": false,
           "bonus": false,
           "segments": [
             {
-              "role": "main",
+              "role": "heavy",
               "chain": null,
               "title": null,
-              "intent": "reps",
+              "intent": "heavy",
               "clock": {
-                "type": "interval",
-                "workSec": 120,
-                "restSec": 60,
-                "rounds": 5,
-                "stationMode": "circuit"
+                "type": "heavy",
+                "windowSec": null,
+                "target": "heavy 6rm backrack lunges"
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "wall-walk",
-                    "name": "Wall walk",
+                    "id": "back-rack-lunge",
+                    "name": "Backrack lunge",
                     "qty": {
                       "mode": "reps",
-                      "value": 3
+                      "value": 6
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "none"
+                      "mode": "ahap"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "3 wall walks + 6 push ups",
-                    "parts": [
-                      {
-                        "id": "wall-walk",
-                        "name": "Wall walk",
-                        "reps": 3
-                      },
-                      {
-                        "id": "push-up",
-                        "name": "Push up",
-                        "reps": 6
-                      }
-                    ]
-                  },
-                  {
-                    "id": "double-under",
-                    "name": "Double under",
-                    "qty": {
-                      "mode": "max",
-                      "remaining": true,
-                      "maxUnit": "reps"
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "max double unders in remaining time"
+                    "text": "work up to a heavy 6rm backrack lunges"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "double unders 4/4\n5 rounds\n2min on/1min off"
-            }
-          ],
-          "scale": [
-            {
-              "target": "push-up",
-              "options": [
-                "kneeling push ups"
-              ]
+              "raw": "work up to a heavy 6rm backrack lunges"
             },
             {
-              "target": "double-under",
-              "options": [
-                "single unders"
-              ]
+              "role": "backoff",
+              "chain": "then",
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 90,
+                "rounds": 5,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "back-rack-lunge",
+                    "name": "Backrack lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pct",
+                      "pct": 90,
+                      "pctOf": "6rm"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "4 reps @90% of 6rm"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "back off set\nevery 90sec x 5"
             }
           ],
-          "notes": [
-            "scale kneeling push ups, single unders"
-          ],
-          "raw": "strength/skill (20min)\ndouble unders 4/4\n5 rounds\n2min on/1min off\n3 wall walks + 6 push ups\nmax double unders in remaining time\nscale kneeling push ups, single unders"
+          "scale": [],
+          "notes": [],
+          "raw": "strength (18min)\nwork up to a heavy 6rm backrack lunges\nback off set\nevery 90sec x 5\n4 reps @90% of 6rm"
         },
         {
           "ordinal": 4,
@@ -325,7 +315,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 16,
+          "minutes": 15,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -339,57 +329,58 @@
               "intent": "time",
               "clock": {
                 "type": "forTime",
-                "rounds": 3,
+                "rounds": null,
                 "capSec": null,
-                "roundRestSec": 60,
+                "roundRestSec": null,
                 "eachForTime": false
               },
-              "scheme": null,
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  10,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ],
+                "unit": "reps",
+                "by": 1,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "thruster",
-                    "name": "Thruster",
+                    "id": "db-box-step-over",
+                    "name": "Double DB box step over",
                     "qty": {
                       "mode": "reps",
-                      "value": 20
+                      "value": null
                     },
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 40,
-                      "f": 30,
+                      "m": 22.5,
+                      "f": 15,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "20 thruster 40/30"
+                    "text": "double db box step overs 22,5/15"
                   },
                   {
-                    "id": "kb-swing",
-                    "name": "KB swing",
+                    "id": "custom:double db deficit push up",
+                    "name": "Double DB deficit push up",
                     "qty": {
                       "mode": "reps",
-                      "value": 20
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 32,
-                      "f": 24,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "20 swings 32/24"
-                  },
-                  {
-                    "id": "sit-up",
-                    "name": "Sit up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 40
+                      "value": null
                     },
                     "perSide": false,
                     "load": {
@@ -397,39 +388,35 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "40 sit ups"
+                    "text": "double db def push ups"
                   }
                 ]
               },
-              "riders": [
-                {
-                  "kind": "restBetweenRounds",
-                  "text": "1min rest"
-                }
-              ],
+              "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 rounds\nfor time\n1min rest"
+              "raw": "for time\n10-1 reps"
             }
           ],
           "scale": [
             {
-              "target": "thruster",
+              "target": "db-box-step-over 22.5/15",
               "options": [
-                "30/20"
+                "15/10"
               ]
             },
             {
-              "target": "kb-swing",
+              "target": "custom:double db deficit push up",
               "options": [
-                "20/12"
+                "kneeling push ups",
+                "push ups"
               ]
             }
           ],
           "notes": [
-            "scale 30/20, 20/12"
+            "scale 15/10, kneeling push ups, push ups"
           ],
-          "raw": "metcon (16min)\n3 rounds\nfor time\n20 thruster 40/30\n20 swings 32/24\n40 sit ups\n1min rest\nscale 30/20, 20/12\n#skillskillskill\nrpe7"
+          "raw": "metcon (15min)\nfor time\n10-1 reps\ndouble db box step overs 22,5/15\ndouble db def push ups\nscale 15/10, kneeling push ups, push ups\n#legslegslegs\nrpe7"
         }
       ]
     }
