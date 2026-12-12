@@ -1,25 +1,26 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-11T08:31:35Z",
-    "confidence": 0.55,
+    "at": "2026-12-12T07:33:51Z",
+    "confidence": 0.5,
     "issues": [
       "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line read as per-set rotation (samson stretch / lateral squat stretch / handwalk + push up, one per set)",
-      "strength: 'back off set' is a backoff segment of the heavy 6rm backrack lunge block (chain then); every 90sec x 5 = emom 90s x 5; @90% of 6rm (pctOf '6rm')",
-      "metcon: '10-1 reps' expanded to descending steps 10..1 (by 1); for time, capSec null (no cap stated); 15min is block window",
-      "metcon: '22,5/15' after double db box step overs read as ♂/♀ db kg (comma decimal, 'double db'), not box height",
-      "scale mapped load first (15/10 -> box step over db 22,5/15), then kneeling push ups / push ups -> double db deficit push up",
+      "warm up '3 set' read as '3 sets' (typo, not in normalize.py)",
+      "warm up '/' line kept as station with alternatives (fixture 2026-11-05 shape)",
+      "metcon: one for-time clock: buy in 100 pull ups -> 20 rounds -> 100 burpee over line -> 20 rounds -> cash out 100 hspu, chained 'into'; capSec null (no cap stated); 50min is block window",
+      "metcon: partner teams of two; 'YGIG' (you go I go) kept as title of both 20-round segments; 100-rep pieces presumably split between partners (split not stated)",
+      "metcon: '22,5/15' read as double db ♂/♀ kg (comma decimal); 'double front rack lunges' read as double db (db not written)",
+      "scale mapped load first (15/10 -> all double db movements), then jumping pull ups, ring rows -> pull up; elevated hspu, hand release push ups -> handstand push up",
       "no hyrox program published",
-      "unknown movements -> custom: samson stretch, double db top of push up hold, double db side bend, double db deficit push up",
+      "unknown movements -> custom: medball top of push up hold, double db side bend",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#legslegslegs",
-  "rpe": "7",
+  "hashtag": "#teamday",
+  "rpe": "8",
   "flags": [],
   "programs": [
     {
@@ -66,8 +67,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "step-up",
-                        "name": "Step up",
+                        "id": "down-up",
+                        "name": "Down up",
                         "qty": {
                           "mode": "none"
                         },
@@ -77,7 +78,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "step ups"
+                        "text": "down ups"
                       }
                     ]
                   },
@@ -87,8 +88,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:samson stretch",
-                        "name": "Samson stretch",
+                        "id": "instep-stretch-rotation",
+                        "name": "Instep stretch + rotation",
                         "qty": {
                           "mode": "none"
                         },
@@ -98,10 +99,10 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "lateral squat stretch",
-                          "handwalk + push up"
+                          "sumo squat stretch",
+                          "down dog & seal"
                         ],
-                        "text": "samson stretch/lateral squat stretch/handwalk + push up"
+                        "text": "instep stretch + rotation/sumo squat stretch/down dog & seal"
                       }
                     ]
                   }
@@ -110,12 +111,12 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n45sec on/15sec off"
+              "raw": "3 set\n45sec on/15sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nstep ups\nsamson stretch/lateral squat stretch/handwalk + push up"
+          "raw": "warm up (6min)\n3 set\n45sec on/15sec off\ndown ups\ninstep stretch + rotation/sumo squat stretch/down dog & seal"
         },
         {
           "ordinal": 2,
@@ -157,8 +158,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:double db top of push up hold",
-                        "name": "Double DB top of push up hold",
+                        "id": "custom:medball top of push up hold",
+                        "name": "Medball top of push up hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -168,7 +169,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "double db top of push up hold"
+                        "text": "medball top of push up hold"
                       }
                     ]
                   },
@@ -203,109 +204,10 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\ndouble db top of push up hold\ndouble db side bends"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nmedball top of push up hold\ndouble db side bends"
         },
         {
           "ordinal": 3,
-          "letter": null,
-          "kind": "strength",
-          "tags": [
-            "strength"
-          ],
-          "label": "strength",
-          "focus": "backrack lunge",
-          "name": null,
-          "benchmark": false,
-          "minutes": 18,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "heavy",
-              "chain": null,
-              "title": null,
-              "intent": "heavy",
-              "clock": {
-                "type": "heavy",
-                "windowSec": null,
-                "target": "heavy 6rm backrack lunges"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "back-rack-lunge",
-                    "name": "Backrack lunge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 6
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "ahap"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "work up to a heavy 6rm backrack lunges"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "work up to a heavy 6rm backrack lunges"
-            },
-            {
-              "role": "backoff",
-              "chain": "then",
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "emom",
-                "everySec": 90,
-                "rounds": 5,
-                "alternate": false,
-                "ranges": []
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "back-rack-lunge",
-                    "name": "Backrack lunge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 4
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pct",
-                      "pct": 90,
-                      "pctOf": "6rm"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "4 reps @90% of 6rm"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "back off set\nevery 90sec x 5"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "strength (18min)\nwork up to a heavy 6rm backrack lunges\nback off set\nevery 90sec x 5\n4 reps @90% of 6rm"
-        },
-        {
-          "ordinal": 4,
           "letter": null,
           "kind": "metcon",
           "tags": [
@@ -315,15 +217,18 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 15,
+          "minutes": 50,
           "series": null,
           "cycleNote": null,
-          "partner": null,
+          "partner": {
+            "mode": "teams",
+            "note": "teams of two"
+          },
           "optional": false,
           "bonus": false,
           "segments": [
             {
-              "role": "main",
+              "role": "buyin",
               "chain": null,
               "title": null,
               "intent": "time",
@@ -334,35 +239,54 @@
                 "roundRestSec": null,
                 "eachForTime": false
               },
-              "scheme": {
-                "type": "descending",
-                "steps": [
-                  10,
-                  9,
-                  8,
-                  7,
-                  6,
-                  5,
-                  4,
-                  3,
-                  2,
-                  1
-                ],
-                "unit": "reps",
-                "by": 1,
-                "appliesTo": "all",
-                "scaled": null,
-                "pcts": null
-              },
+              "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "db-box-step-over",
-                    "name": "Double DB box step over",
+                    "id": "pull-up",
+                    "name": "Pull up",
                     "qty": {
                       "mode": "reps",
-                      "value": null
+                      "value": 100
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "100 pull ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time\nbuy in\n100 pull ups"
+            },
+            {
+              "role": "main",
+              "chain": "into",
+              "title": "YGIG",
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 20,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "db-deadlift",
+                    "name": "Double DB deadlift",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
                     },
                     "perSide": false,
                     "load": {
@@ -371,16 +295,81 @@
                       "f": 15,
                       "unit": "kg"
                     },
-                    "mods": {},
+                    "mods": {
+                      "double": true
+                    },
                     "alternatives": [],
-                    "text": "double db box step overs 22,5/15"
+                    "text": "8 double db deadlifts 22,5/15"
                   },
                   {
-                    "id": "custom:double db deficit push up",
-                    "name": "Double DB deficit push up",
+                    "id": "db-hang-power-clean",
+                    "name": "Double DB hang power clean",
                     "qty": {
                       "mode": "reps",
-                      "value": null
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "4 double db hang power cleans 22,5/15"
+                  },
+                  {
+                    "id": "db-shoulder-to-overhead",
+                    "name": "Double DB shoulder to overhead",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 2
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "2 double db shoulder to overhead 22,5/15"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "into\n20 rounds\nYGIG"
+            },
+            {
+              "role": "main",
+              "chain": "into",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "burpee-over-line",
+                    "name": "Burpee over line",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 100
                     },
                     "perSide": false,
                     "load": {
@@ -388,35 +377,163 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "double db def push ups"
+                    "text": "100 burpee over line"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "for time\n10-1 reps"
+              "raw": "into\n100 burpee over line"
+            },
+            {
+              "role": "main",
+              "chain": "into",
+              "title": "YGIG",
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 20,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "db-front-rack-lunge",
+                    "name": "Double DB front rack lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "8 double front rack lunges 22,5/15"
+                  },
+                  {
+                    "id": "db-hang-power-snatch",
+                    "name": "Double DB hang power snatch",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "4 double db hang power snatch 22,5/15"
+                  },
+                  {
+                    "id": "db-devils-press",
+                    "name": "Double DB devils press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 2
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "2 double db devils press 22,5/15"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "into\n20 rounds\nYGIG"
+            },
+            {
+              "role": "cashout",
+              "chain": "into",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "handstand-push-up",
+                    "name": "Handstand push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 100
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "100 handstand push ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "into\ncash out\n100 handstand push ups"
             }
           ],
           "scale": [
             {
-              "target": "db-box-step-over 22.5/15",
+              "target": "db deadlift / db hang power clean / db shoulder to overhead / db front rack lunge / db hang power snatch / db devils press",
               "options": [
                 "15/10"
               ]
             },
             {
-              "target": "custom:double db deficit push up",
+              "target": "pull-up",
               "options": [
-                "kneeling push ups",
-                "push ups"
+                "jumping pull ups",
+                "ring rows"
+              ]
+            },
+            {
+              "target": "handstand-push-up",
+              "options": [
+                "elevated hspu",
+                "hand release push ups"
               ]
             }
           ],
           "notes": [
-            "scale 15/10, kneeling push ups, push ups"
+            "scale jumping pull ups, ring rows, 15/10, elevated hspu, hand release push ups"
           ],
-          "raw": "metcon (15min)\nfor time\n10-1 reps\ndouble db box step overs 22,5/15\ndouble db def push ups\nscale 15/10, kneeling push ups, push ups\n#legslegslegs\nrpe7"
+          "raw": "metcon (50min)\nteams of two\nfor time\nbuy in\n100 pull ups\ninto\n20 rounds\nYGIG\n8 double db deadlifts 22,5/15\n4 double db hang power cleans 22,5/15\n2 double db shoulder to overhead 22,5/15\ninto\n100 burpee over line\ninto\n20 rounds\nYGIG\n8 double front rack lunges 22,5/15\n4 double db hang power snatch 22,5/15\n2 double db devils press 22,5/15\ninto\ncash out\n100 handstand push ups\nscale jumping pull ups, ring rows, 15/10, elevated hspu, hand release push ups\n#teamday\nrpe8"
         }
       ]
     }
