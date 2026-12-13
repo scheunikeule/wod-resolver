@@ -1,0 +1,356 @@
+{
+ "date": "2026-12-13",
+ "source": "feed",
+ "schema": 1,
+ "resolver": {
+  "by": "claude-nightly",
+  "at": "2026-12-13T07:33:49Z",
+  "confidence": 0.6,
+  "issues": [
+   "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3sets x 2 stations",
+   "warm up '/' lines kept as one station with alternatives (fixtures 2026-10-27 erg / 2026-11-05 shape) = per-set rotation",
+   "prehab 'side plank/side' read as per side (perSide), not a rotation",
+   "conditioning: '1 rounds' = one pass; three sequential segments chained 'then', each 3x 4min on/4min off (rounds 3 stated) — station 1 row, then 2 ski, then 3 bike; no block minutes stated",
+   "conditioning: 'rpe 8' read as per-movement effort target (load mode rpe); no day-level hashtag / rpe line",
+   "unknown movements -> custom: side plank, plank hold",
+   "no warm up/prehab/conditioning minutes in headers; no hyrox program published",
+   "movement ids unverified: prompt/catalog.json absent in repo"
+  ]
+ },
+ "hashtag": null,
+ "rpe": null,
+ "flags": [],
+ "programs": [
+  {
+   "name": "class",
+   "title": null,
+   "blocks": [
+    {
+     "ordinal": 1,
+     "letter": null,
+     "kind": "warmup",
+     "tags": [
+      "warmup"
+     ],
+     "label": "warm up",
+     "focus": null,
+     "name": null,
+     "benchmark": false,
+     "minutes": null,
+     "series": null,
+     "cycleNote": null,
+     "partner": null,
+     "optional": false,
+     "bonus": false,
+     "segments": [
+      {
+       "role": "main",
+       "chain": null,
+       "title": null,
+       "intent": null,
+       "clock": {
+        "type": "interval",
+        "workSec": 45,
+        "restSec": 15,
+        "rounds": 6,
+        "stationMode": "rotate"
+       },
+       "scheme": null,
+       "work": {
+        "mode": "stations",
+        "stations": [
+         {
+          "n": 1,
+          "repeat": 1,
+          "rest": false,
+          "items": [
+           {
+            "id": "erg",
+            "name": "Erg (choice)",
+            "qty": {
+             "mode": "none"
+            },
+            "perSide": false,
+            "load": {
+             "mode": "none"
+            },
+            "mods": {},
+            "alternatives": [
+             "ski",
+             "bike"
+            ],
+            "text": "row/ski/bike"
+           }
+          ]
+         },
+         {
+          "n": 2,
+          "repeat": 1,
+          "rest": false,
+          "items": [
+           {
+            "id": "samson-stretch",
+            "name": "Samson stretch",
+            "qty": {
+             "mode": "none"
+            },
+            "perSide": false,
+            "load": {
+             "mode": "none"
+            },
+            "mods": {},
+            "alternatives": [
+             "down dog+seal",
+             "sumo squat stretch"
+            ],
+            "text": "samson stretch/down dog+seal/sumo squat stretch"
+           }
+          ]
+         }
+        ]
+       },
+       "riders": [],
+       "capSec": null,
+       "restAfterSec": null,
+       "raw": "3 sets\n45sec on/15sec off"
+      }
+     ],
+     "scale": [],
+     "notes": [],
+     "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/ski/bike\nsamson stretch/down dog+seal/sumo squat stretch"
+    },
+    {
+     "ordinal": 2,
+     "letter": null,
+     "kind": "prehab",
+     "tags": [
+      "prehab"
+     ],
+     "label": "prehab",
+     "focus": null,
+     "name": null,
+     "benchmark": false,
+     "minutes": null,
+     "series": null,
+     "cycleNote": null,
+     "partner": null,
+     "optional": false,
+     "bonus": false,
+     "segments": [
+      {
+       "role": "main",
+       "chain": null,
+       "title": null,
+       "intent": null,
+       "clock": {
+        "type": "interval",
+        "workSec": 30,
+        "restSec": 10,
+        "rounds": 6,
+        "stationMode": "rotate"
+       },
+       "scheme": null,
+       "work": {
+        "mode": "stations",
+        "stations": [
+         {
+          "n": 1,
+          "repeat": 1,
+          "rest": false,
+          "items": [
+           {
+            "id": "custom:side plank",
+            "name": "Side plank",
+            "qty": {
+             "mode": "none"
+            },
+            "perSide": true,
+            "load": {
+             "mode": "none"
+            },
+            "mods": {},
+            "alternatives": [],
+            "text": "side plank/side"
+           }
+          ]
+         },
+         {
+          "n": 2,
+          "repeat": 1,
+          "rest": false,
+          "items": [
+           {
+            "id": "custom:plank hold",
+            "name": "Plank hold",
+            "qty": {
+             "mode": "none"
+            },
+            "perSide": false,
+            "load": {
+             "mode": "none"
+            },
+            "mods": {},
+            "alternatives": [],
+            "text": "plank hold"
+           }
+          ]
+         }
+        ]
+       },
+       "riders": [],
+       "capSec": null,
+       "restAfterSec": null,
+       "raw": "3sets\n30sec on/10sec off"
+      }
+     ],
+     "scale": [],
+     "notes": [],
+     "raw": "prehab\n3sets\n30sec on/10sec off\nside plank/side\nplank hold"
+    },
+    {
+     "ordinal": 3,
+     "letter": null,
+     "kind": "conditioning",
+     "tags": [
+      "conditioning"
+     ],
+     "label": "conditioning",
+     "focus": null,
+     "name": null,
+     "benchmark": false,
+     "minutes": null,
+     "series": null,
+     "cycleNote": null,
+     "partner": null,
+     "optional": false,
+     "bonus": false,
+     "segments": [
+      {
+       "role": "main",
+       "chain": null,
+       "title": null,
+       "intent": null,
+       "clock": {
+        "type": "interval",
+        "workSec": 240,
+        "restSec": 240,
+        "rounds": 3,
+        "stationMode": "long"
+       },
+       "scheme": null,
+       "work": {
+        "mode": "rows",
+        "rows": [
+         {
+          "id": "row",
+          "name": "Row",
+          "qty": {
+           "mode": "max",
+           "value": null,
+           "maxUnit": "m"
+          },
+          "perSide": false,
+          "load": {
+           "mode": "rpe",
+           "rpe": "8"
+          },
+          "mods": {},
+          "alternatives": [],
+          "text": "1. max m row rpe 8"
+         }
+        ]
+       },
+       "riders": [],
+       "capSec": null,
+       "restAfterSec": null,
+       "raw": "3x\n4min on/4min off\n1. max m row rpe 8"
+      },
+      {
+       "role": "main",
+       "chain": "then",
+       "title": null,
+       "intent": null,
+       "clock": {
+        "type": "interval",
+        "workSec": 240,
+        "restSec": 240,
+        "rounds": 3,
+        "stationMode": "long"
+       },
+       "scheme": null,
+       "work": {
+        "mode": "rows",
+        "rows": [
+         {
+          "id": "ski",
+          "name": "Ski",
+          "qty": {
+           "mode": "max",
+           "value": null,
+           "maxUnit": "m"
+          },
+          "perSide": false,
+          "load": {
+           "mode": "rpe",
+           "rpe": "8"
+          },
+          "mods": {},
+          "alternatives": [],
+          "text": "2. max m ski rpe 8"
+         }
+        ]
+       },
+       "riders": [],
+       "capSec": null,
+       "restAfterSec": null,
+       "raw": "3x\n4min on/4min off\n2. max m ski rpe 8"
+      },
+      {
+       "role": "main",
+       "chain": "then",
+       "title": null,
+       "intent": null,
+       "clock": {
+        "type": "interval",
+        "workSec": 240,
+        "restSec": 240,
+        "rounds": 3,
+        "stationMode": "long"
+       },
+       "scheme": null,
+       "work": {
+        "mode": "rows",
+        "rows": [
+         {
+          "id": "bike",
+          "name": "Bike",
+          "qty": {
+           "mode": "max",
+           "value": null,
+           "maxUnit": "m"
+          },
+          "perSide": false,
+          "load": {
+           "mode": "rpe",
+           "rpe": "8"
+          },
+          "mods": {},
+          "alternatives": [],
+          "text": "3. max m bike rpe 8"
+         }
+        ]
+       },
+       "riders": [],
+       "capSec": null,
+       "restAfterSec": null,
+       "raw": "3x\n4min on/4min off\n3. max m bike rpe 8"
+      }
+     ],
+     "scale": [],
+     "notes": [],
+     "raw": "conditioning\n1 rounds"
+    }
+   ]
+  }
+ ]
+}
