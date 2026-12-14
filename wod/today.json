@@ -1,356 +1,692 @@
 {
- "date": "2026-12-13",
- "source": "feed",
- "schema": 1,
- "resolver": {
-  "by": "claude-nightly",
-  "at": "2026-12-13T07:33:49Z",
-  "confidence": 0.6,
-  "issues": [
-   "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3sets x 2 stations",
-   "warm up '/' lines kept as one station with alternatives (fixtures 2026-10-27 erg / 2026-11-05 shape) = per-set rotation",
-   "prehab 'side plank/side' read as per side (perSide), not a rotation",
-   "conditioning: '1 rounds' = one pass; three sequential segments chained 'then', each 3x 4min on/4min off (rounds 3 stated) — station 1 row, then 2 ski, then 3 bike; no block minutes stated",
-   "conditioning: 'rpe 8' read as per-movement effort target (load mode rpe); no day-level hashtag / rpe line",
-   "unknown movements -> custom: side plank, plank hold",
-   "no warm up/prehab/conditioning minutes in headers; no hyrox program published",
-   "movement ids unverified: prompt/catalog.json absent in repo"
-  ]
- },
- "hashtag": null,
- "rpe": null,
- "flags": [],
- "programs": [
-  {
-   "name": "class",
-   "title": null,
-   "blocks": [
+  "date": "2026-12-14",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-14T07:33:49Z",
+    "confidence": 0.65,
+    "issues": [
+      "rounds derived: class prehab 6 = 3 sets x 2 stations; hyrox warm up 6 = 3sets x 2 stations; hyrox prehab 6 = 3sets x 2 stations",
+      "warm up '/' lines kept as one station with alternatives (fixtures 2026-10-27 / 2026-11-05 shape) = per-set rotation",
+      "strength: 'work up to a heavy complex' -> heavy clock, target complex; complex parts carry no per-part reps (none stated)",
+      "hyrox conditioning: every 3min x 12 rotating 4 numbered stations = 3 passes; '12 *complex' bundled into station 1, '12 burpee broad jumps' into station 3; '*complex=' line is a rider",
+      "hyrox conditioning: 'rpe 6' read as per-movement effort target (load mode rpe); no block minutes stated",
+      "unknown movements -> custom: dynamic warm up, barbell roll out, barbell turkish sit up, power clean + hang squat clean + jerk, complex",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#benchmarkday",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
     {
-     "ordinal": 1,
-     "letter": null,
-     "kind": "warmup",
-     "tags": [
-      "warmup"
-     ],
-     "label": "warm up",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": null,
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 45,
-        "restSec": 15,
-        "rounds": 6,
-        "stationMode": "rotate"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "stations",
-        "stations": [
-         {
-          "n": 1,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "erg",
-            "name": "Erg (choice)",
-            "qty": {
-             "mode": "none"
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [
-             "ski",
-             "bike"
-            ],
-            "text": "row/ski/bike"
-           }
-          ]
-         },
-         {
-          "n": 2,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "samson-stretch",
-            "name": "Samson stretch",
-            "qty": {
-             "mode": "none"
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [
-             "down dog+seal",
-             "sumo squat stretch"
-            ],
-            "text": "samson stretch/down dog+seal/sumo squat stretch"
-           }
-          ]
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3 sets\n45sec on/15sec off"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/ski/bike\nsamson stretch/down dog+seal/sumo squat stretch"
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "none"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:dynamic warm up",
+                    "name": "Dynamic warm up",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "dynamic warm up"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "dynamic warm up"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\ndynamic warm up"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:barbell roll out",
+                        "name": "Barbell roll out",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "barbell roll outs"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:barbell turkish sit up",
+                        "name": "Barbell turkish sit up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "barbell turkish sit ups"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell roll outs\nbarbell turkish sit ups"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "strength",
+          "tags": [
+            "strength"
+          ],
+          "label": "strength",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "heavy",
+              "chain": null,
+              "title": null,
+              "intent": "heavy",
+              "clock": {
+                "type": "heavy",
+                "windowSec": null,
+                "target": "complex"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:power clean + hang squat clean + jerk",
+                    "name": "Power clean + hang squat clean + jerk",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "power clean + hang squat clean + jerk",
+                    "parts": [
+                      {
+                        "id": "power-clean",
+                        "name": "Power clean"
+                      },
+                      {
+                        "id": "squat-clean",
+                        "name": "Hang squat clean"
+                      },
+                      {
+                        "id": "jerk",
+                        "name": "Jerk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "work up to a heavy complex"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "strength (20min)\nwork up to a heavy complex\npower clean + hang squat clean + jerk"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": "Grace",
+          "benchmark": true,
+          "minutes": 10,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "clean-and-jerk",
+                    "name": "Clean & jerk",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 30
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 61,
+                      "f": 43,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "30 clean & jerks 61/43"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "benchmark\n\"Grace\"\nfor time\n30 clean & jerks 61/43"
+            }
+          ],
+          "scale": [
+            {
+              "target": "clean-and-jerk",
+              "options": [
+                "40/30"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 40/30"
+          ],
+          "raw": "metcon (10min)\nbenchmark\n\"Grace\"\nfor time\n30 clean & jerks 61/43\nscale 40/30\n#benchmarkday\nrpe8"
+        }
+      ]
     },
     {
-     "ordinal": 2,
-     "letter": null,
-     "kind": "prehab",
-     "tags": [
-      "prehab"
-     ],
-     "label": "prehab",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": null,
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 30,
-        "restSec": 10,
-        "rounds": 6,
-        "stationMode": "rotate"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "stations",
-        "stations": [
-         {
-          "n": 1,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "custom:side plank",
-            "name": "Side plank",
-            "qty": {
-             "mode": "none"
-            },
-            "perSide": true,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "side plank/side"
-           }
-          ]
-         },
-         {
-          "n": 2,
-          "repeat": 1,
-          "rest": false,
-          "items": [
-           {
-            "id": "custom:plank hold",
-            "name": "Plank hold",
-            "qty": {
-             "mode": "none"
-            },
-            "perSide": false,
-            "load": {
-             "mode": "none"
-            },
-            "mods": {},
-            "alternatives": [],
-            "text": "plank hold"
-           }
-          ]
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3sets\n30sec on/10sec off"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "prehab\n3sets\n30sec on/10sec off\nside plank/side\nplank hold"
-    },
-    {
-     "ordinal": 3,
-     "letter": null,
-     "kind": "conditioning",
-     "tags": [
-      "conditioning"
-     ],
-     "label": "conditioning",
-     "focus": null,
-     "name": null,
-     "benchmark": false,
-     "minutes": null,
-     "series": null,
-     "cycleNote": null,
-     "partner": null,
-     "optional": false,
-     "bonus": false,
-     "segments": [
-      {
-       "role": "main",
-       "chain": null,
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 240,
-        "restSec": 240,
-        "rounds": 3,
-        "stationMode": "long"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "rows",
-        "rows": [
-         {
-          "id": "row",
-          "name": "Row",
-          "qty": {
-           "mode": "max",
-           "value": null,
-           "maxUnit": "m"
-          },
-          "perSide": false,
-          "load": {
-           "mode": "rpe",
-           "rpe": "8"
-          },
-          "mods": {},
-          "alternatives": [],
-          "text": "1. max m row rpe 8"
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3x\n4min on/4min off\n1. max m row rpe 8"
-      },
-      {
-       "role": "main",
-       "chain": "then",
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 240,
-        "restSec": 240,
-        "rounds": 3,
-        "stationMode": "long"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "rows",
-        "rows": [
-         {
-          "id": "ski",
-          "name": "Ski",
-          "qty": {
-           "mode": "max",
-           "value": null,
-           "maxUnit": "m"
-          },
-          "perSide": false,
-          "load": {
-           "mode": "rpe",
-           "rpe": "8"
-          },
-          "mods": {},
-          "alternatives": [],
-          "text": "2. max m ski rpe 8"
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3x\n4min on/4min off\n2. max m ski rpe 8"
-      },
-      {
-       "role": "main",
-       "chain": "then",
-       "title": null,
-       "intent": null,
-       "clock": {
-        "type": "interval",
-        "workSec": 240,
-        "restSec": 240,
-        "rounds": 3,
-        "stationMode": "long"
-       },
-       "scheme": null,
-       "work": {
-        "mode": "rows",
-        "rows": [
-         {
-          "id": "bike",
-          "name": "Bike",
-          "qty": {
-           "mode": "max",
-           "value": null,
-           "maxUnit": "m"
-          },
-          "perSide": false,
-          "load": {
-           "mode": "rpe",
-           "rpe": "8"
-          },
-          "mods": {},
-          "alternatives": [],
-          "text": "3. max m bike rpe 8"
-         }
-        ]
-       },
-       "riders": [],
-       "capSec": null,
-       "restAfterSec": null,
-       "raw": "3x\n4min on/4min off\n3. max m bike rpe 8"
-      }
-     ],
-     "scale": [],
-     "notes": [],
-     "raw": "conditioning\n1 rounds"
+      "name": "hyrox",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "row",
+                          "ski"
+                        ],
+                        "text": "bike/row/ski"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "sumo squat stretch",
+                          "handwalk+push up"
+                        ],
+                        "text": "samson stretch/sumo squat stretch/handwalk+push up"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up\n3sets\n45sec on/15sec off\nbike/row/ski\nsamson stretch/sumo squat stretch/handwalk+push up"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "rower-pike-up",
+                        "name": "Rower pike up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "rower pike ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "hollow hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab\n3sets\n30sec on/10sec off\nrower pike ups\nhollow hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "conditioning",
+          "tags": [
+            "conditioning"
+          ],
+          "label": "conditioning",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "emom",
+                "everySec": 180,
+                "rounds": 12,
+                "alternate": false,
+                "ranges": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. 12/9cal bike"
+                      },
+                      {
+                        "id": "custom:complex",
+                        "name": "Complex (air squat + alt lunges)",
+                        "qty": {
+                          "mode": "reps",
+                          "value": 12
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "12 *complex",
+                        "parts": [
+                          {
+                            "id": "air-squat",
+                            "name": "Air squat",
+                            "reps": 1
+                          },
+                          {
+                            "id": "lunge",
+                            "name": "Alt lunge",
+                            "reps": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "sec",
+                          "value": 120
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "6"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. 2min row rpe 6"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. 12/9cal ski"
+                      },
+                      {
+                        "id": "burpee-broad-jump",
+                        "name": "Burpee broad jump",
+                        "qty": {
+                          "mode": "reps",
+                          "value": 12
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "12 burpee broad jumps"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 4,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "sec",
+                          "value": 120
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "rpe",
+                          "rpe": "6"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "4. 2min row rpe 6"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "note",
+                  "text": "*complex= 1 air squat + 2 alt lunges"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "every 3min x 12"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "conditioning\nevery 3min x 12"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
