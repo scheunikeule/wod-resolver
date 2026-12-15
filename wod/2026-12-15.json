@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-15",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-15T07:34:08Z",
+    "confidence": 0.6,
+    "issues": [
+      "strength/gymnastic: 5 sets of a 4-movement superset, 2min rest -> sets clock (sets 5, reps per row, restSec 120); no per-set timing stated",
+      "strength/gymnastic: 'weighhted' read as 'weighted' (typo, not in normalize.py); weighted pull up = pull-up + mods.weighted, load ahap",
+      "strength/gymnastic: 'def push ups' read as deficit push ups",
+      "scale mapped onto hardest family member present: banded/floor assistant pull ups, ring rows -> pull-up; elevated/box supported hspu -> handstand-push-up (strict); kneeling push ups, push ups -> deficit-push-up",
+      "metcon: 'scale 6/4' = wall ball kg; knee raises -> toes-to-bar",
+      "no hyrox program published",
+      "unknown movements -> custom: nose to wall handstand hold",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#gymnasticstrength",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "step-up",
+                        "name": "Step up",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "step ups"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "sumo-squat-stretch",
+                        "name": "Sumo squat stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "down dog & seal",
+                          "dynamic bridge"
+                        ],
+                        "text": "sumo squat stretch/down dog & seal/dynamic bridge"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nstep ups\nsumo squat stretch/down dog & seal/dynamic bridge"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 30,
+                "restSec": 10,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:nose to wall handstand hold",
+                        "name": "Nose to wall handstand hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "nose to wall handstand hold"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "tuck-sit-hang",
+                        "name": "Tuck sit hang",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "tuck sit hang"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n30sec on/10sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nnose to wall handstand hold\ntuck sit hang"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "gymnastic",
+          "tags": [
+            "strength",
+            "gymnastic"
+          ],
+          "label": "strength/gymnastic",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "sets",
+                "sets": 5,
+                "reps": null,
+                "restSec": 120,
+                "restBetweenRepsSec": null,
+                "groups": []
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "pull-up",
+                    "name": "Weighted pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {
+                      "weighted": true
+                    },
+                    "alternatives": [],
+                    "text": "4 weighhted pull ups @ahap"
+                  },
+                  {
+                    "id": "pull-up",
+                    "name": "Pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 6
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "6 pull ups"
+                  },
+                  {
+                    "id": "handstand-push-up",
+                    "name": "Strict handstand push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {
+                      "strict": true
+                    },
+                    "alternatives": [],
+                    "text": "4 strict handstand push ups"
+                  },
+                  {
+                    "id": "deficit-push-up",
+                    "name": "Deficit push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 6
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "bw"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "6 def push ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "5 sets\n2min rest"
+            }
+          ],
+          "scale": [
+            {
+              "target": "pull-up",
+              "options": [
+                "banded pull ups",
+                "floor assistant pull ups",
+                "ring rows"
+              ]
+            },
+            {
+              "target": "handstand-push-up",
+              "options": [
+                "elevated hspu",
+                "box supported hspu"
+              ]
+            },
+            {
+              "target": "deficit-push-up",
+              "options": [
+                "kneeling push ups",
+                "push ups"
+              ]
+            }
+          ],
+          "notes": [
+            "scale banded pull ups, floor assistant pull ups, ring rows, elevated hspu, box supported hspu, kneeling push ups, push ups"
+          ],
+          "raw": "strength/gymnastic (20min)\n5 sets\n4 weighhted pull ups @ahap\n6 pull ups\n4 strict handstand push ups\n6 def push ups\n2min rest\nscale banded pull ups, floor assistant pull ups, ring rows, elevated hspu, box supported hspu, kneeling push ups, push ups"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 16,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 960,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "wall-ball",
+                    "name": "Wall ball",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 9,
+                      "f": 6,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 wall balls 9/6"
+                  },
+                  {
+                    "id": "box-jump-over",
+                    "name": "Box jump over",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 50,
+                      "unit": "cm"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 box jump overs 60/50"
+                  },
+                  {
+                    "id": "toes-to-bar",
+                    "name": "Toes to bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 toes to bar"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "amrap 16min"
+            }
+          ],
+          "scale": [
+            {
+              "target": "wall-ball",
+              "options": [
+                "6/4"
+              ]
+            },
+            {
+              "target": "toes-to-bar",
+              "options": [
+                "knee raises"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 6/4, knee raises"
+          ],
+          "raw": "metcon (16min)\namrap 16min\n20 wall balls 9/6\n20 box jump overs 60/50\n20 toes to bar\nscale 6/4, knee raises"
+        }
+      ]
+    }
+  ]
+}
