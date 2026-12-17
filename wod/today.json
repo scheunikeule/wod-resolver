@@ -1,24 +1,25 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-16T08:31:31Z",
-    "confidence": 0.55,
+    "at": "2026-12-17T07:33:58Z",
+    "confidence": 0.5,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 4 = 2 sets x 2 stations",
-      "warm up '/' line read as per-set rotation (alternatives list the other sets' movements)",
-      "prehab 'single arm db top of push up hold/side' = per side, not a rotation",
-      "strength 'every 3min x 5' -> emom everySec 180 rounds 5 (role heavy, per 2026-11-04 precedent)",
-      "metcon: one 'for time' over two 3-round parts; '2min rest' modelled as restAfterSec 120 on part 1, part 2 chained 'rest'; no cap stated",
-      "scale 15/10 mapped onto every 22,5/15 DB load in order (snatch, front rack lunge, devils press, overhead lunge)",
+      "strength header 'ength/functional (20min)' read as 'strength/functional' (typo; normalize.py has no rule, raw kept verbatim as label)",
+      "rounds derived: warm up 6 = 3 sets x 2 stations (6 x 60s = 6min, matches header)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "prehab tabata: rounds not stated and 5min header != standard 4min tabata, rounds left unset",
+      "strength '5/5 db row' read as 5 reps per side (perSide), not a load pair",
+      "strength 'rest as needed' -> betweenSets rider, restSec null",
+      "metcon emom x 20 over 4 numbered stations (rotate, 5 passes); station 4 = rest; 12/9cal = ♂/♀ calories",
       "no hyrox program published",
-      "unknown movements -> custom: single arm db top of push up hold, wall squat, burpee over db, db overhead lunge, double jump burpee over db",
+      "unknown movements -> custom: arch hold, double db bench press, db pull over, seated double db shoulder press, db row, double plate lu raise",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#legslegslegs",
+  "hashtag": "#functionaltraining",
   "rpe": "8",
   "flags": [],
   "programs": [
@@ -66,29 +67,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "down-up",
-                        "name": "Down up",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "down ups"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "instep-stretch-rotation",
-                        "name": "Instep stretch + rotation",
+                        "id": "bike",
+                        "name": "Bike",
                         "qty": {
                           "mode": "none"
                         },
@@ -98,10 +78,34 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "sumo squat stretch",
-                          "down dog & seal"
+                          "ski",
+                          "row"
                         ],
-                        "text": "instep stretch + rotation/sumo squat stretch/down dog & seal"
+                        "text": "bike/ski/row"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "handwalk + push up",
+                          "twisted cross"
+                        ],
+                        "text": "samson stretch/handwalk + push up/twisted cross"
                       }
                     ]
                   }
@@ -115,7 +119,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\ndown ups\ninstep stretch + rotation/sumo squat stretch/down dog & seal"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nbike/ski/row\nsamson stretch/handwalk + push up/twisted cross"
         },
         {
           "ordinal": 2,
@@ -141,11 +145,7 @@
               "title": null,
               "intent": null,
               "clock": {
-                "type": "interval",
-                "workSec": 30,
-                "restSec": 10,
-                "rounds": 4,
-                "stationMode": "rotate"
+                "type": "tabata"
               },
               "scheme": null,
               "work": {
@@ -157,18 +157,18 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:single arm db top of push up hold",
-                        "name": "Single arm DB top of push up hold",
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
                         "qty": {
                           "mode": "none"
                         },
-                        "perSide": true,
+                        "perSide": false,
                         "load": {
-                          "mode": "implement"
+                          "mode": "none"
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "single arm db top of push up hold/side"
+                        "text": "hollow hold"
                       }
                     ]
                   },
@@ -178,8 +178,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:wall squat",
-                        "name": "Wall squat",
+                        "id": "custom:arch hold",
+                        "name": "Arch hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -187,12 +187,9 @@
                         "load": {
                           "mode": "none"
                         },
-                        "mods": {
-                          "pauseSec": 2,
-                          "pausePosition": "bottom"
-                        },
+                        "mods": {},
                         "alternatives": [],
-                        "text": "wall squats with 2 sec pause in bottom"
+                        "text": "arch hold"
                       }
                     ]
                   }
@@ -201,25 +198,26 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "2 sets\n30sec on/10sec off"
+              "raw": "tabata"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n2 sets\n30sec on/10sec off\nsingle arm db top of push up hold/side\nwall squats with 2 sec pause in bottom"
+          "raw": "prehab (5min)\ntabata\nhollow hold\narch hold"
         },
         {
           "ordinal": 3,
           "letter": null,
           "kind": "strength",
           "tags": [
-            "strength"
+            "strength",
+            "functional"
           ],
-          "label": "strength",
-          "focus": "back squat",
+          "label": "ength/functional",
+          "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 16,
+          "minutes": 20,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -227,48 +225,110 @@
           "bonus": false,
           "segments": [
             {
-              "role": "heavy",
+              "role": "main",
               "chain": null,
               "title": null,
               "intent": null,
               "clock": {
-                "type": "emom",
-                "everySec": 180,
-                "rounds": 5,
-                "alternate": false
+                "type": "sets",
+                "sets": 4,
+                "restSec": null
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "back-squat",
-                    "name": "Back squat",
+                    "id": "custom:double db bench press",
+                    "name": "Double DB bench press",
                     "qty": {
                       "mode": "reps",
-                      "value": 4
+                      "value": 10
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pct",
-                      "pct": 83,
-                      "pctOf": null
+                      "mode": "ahap"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "4 backsquats @83% (heavy)"
+                    "text": "10 double db bench press @ahap"
+                  },
+                  {
+                    "id": "custom:db pull over",
+                    "name": "DB pull over",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 db pull over @ahap"
+                  },
+                  {
+                    "id": "custom:seated double db shoulder press",
+                    "name": "Seated double DB shoulder press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "8 seated double db shoulder press @ahap"
+                  },
+                  {
+                    "id": "custom:db row",
+                    "name": "DB row",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 5
+                    },
+                    "perSide": true,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "5/5 db row @ahap"
+                  },
+                  {
+                    "id": "custom:double plate lu raise",
+                    "name": "Double plate Lu raise",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "8 double plate lu raises @ahap"
                   }
                 ]
               },
-              "riders": [],
+              "riders": [
+                {
+                  "kind": "betweenSets",
+                  "text": "rest as needed"
+                }
+              ],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "every 3min x 5"
+              "raw": "4 sets"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "strength (16min)\nevery 3min x 5\n4 backsquats @83% (heavy)"
+          "raw": "ength/functional (20min)\n4 sets\n10 double db bench press @ahap\n10 db pull over @ahap\n8 seated double db shoulder press @ahap\n5/5 db row @ahap\n8 double plate lu raises @ahap\nrest as needed"
         },
         {
           "ordinal": 4,
@@ -281,7 +341,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 18,
+          "minutes": 20,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -292,181 +352,104 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": "time",
+              "intent": "cal",
               "clock": {
-                "type": "forTime",
-                "rounds": 3,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
+                "type": "emom",
+                "everySec": 60,
+                "rounds": 20,
+                "alternate": false
               },
               "scheme": null,
               "work": {
-                "mode": "rows",
-                "rows": [
+                "mode": "stations",
+                "stations": [
                   {
-                    "id": "db-snatch",
-                    "name": "Alt single arm DB snatch",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 18
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "18 alt single arm db snatches 22,5/15"
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. 12/9cal ski"
+                      }
+                    ]
                   },
                   {
-                    "id": "db-front-rack-lunge",
-                    "name": "Alt DB front rack lunge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 12
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "12 alt db frontrack lunges 22,5/15"
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. 12/9cal bike"
+                      }
+                    ]
                   },
                   {
-                    "id": "custom:burpee over db",
-                    "name": "Burpee over DB",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 16
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "16 burpees over db"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": 120,
-              "raw": "for time\n3 rounds\n18 alt single arm db snatches 22,5/15\n12 alt db frontrack lunges 22,5/15\n16 burpees over db\n2min rest"
-            },
-            {
-              "role": "main",
-              "chain": "rest",
-              "title": null,
-              "intent": "time",
-              "clock": {
-                "type": "forTime",
-                "rounds": 3,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "db-devils-press",
-                    "name": "Alt single arm DB devils press",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 8
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "8 alt single arm db devils press 22,5/15"
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. 12/9cal row"
+                      }
+                    ]
                   },
                   {
-                    "id": "custom:db overhead lunge",
-                    "name": "Alt single arm DB overhead lunge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 6
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 22.5,
-                      "f": 15,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "6 alt single arm db overhead lunges 22,5/15"
-                  },
-                  {
-                    "id": "custom:double jump burpee over db",
-                    "name": "Double jump burpee over DB",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 8
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "8 double jump burpees over db"
+                    "n": 4,
+                    "repeat": 1,
+                    "rest": true,
+                    "items": [],
+                    "raw": "4. rest"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 rounds\n8 alt single arm db devils press 22,5/15\n6 alt single arm db overhead lunges 22,5/15\n8 double jump burpees over db"
+              "raw": "emom x 20"
             }
           ],
-          "scale": [
-            {
-              "target": "db-snatch",
-              "options": [
-                "15/10"
-              ]
-            },
-            {
-              "target": "db-front-rack-lunge",
-              "options": [
-                "15/10"
-              ]
-            },
-            {
-              "target": "db-devils-press",
-              "options": [
-                "15/10"
-              ]
-            },
-            {
-              "target": "custom:db overhead lunge",
-              "options": [
-                "15/10"
-              ]
-            }
-          ],
-          "notes": [
-            "scale 15/10"
-          ],
-          "raw": "metcon (18min)\nfor time\n3 rounds\n18 alt single arm db snatches 22,5/15\n12 alt db frontrack lunges 22,5/15\n16 burpees over db\n2min rest\n3 rounds\n8 alt single arm db devils press 22,5/15\n6 alt single arm db overhead lunges 22,5/15\n8 double jump burpees over db\nscale 15/10"
+          "scale": [],
+          "notes": [],
+          "raw": "metcon (20min)\nemom x 20\n1. 12/9cal ski\n2. 12/9cal bike\n3. 12/9cal row\n4. rest\n#functionaltraining\nrpe8"
         }
       ]
     }

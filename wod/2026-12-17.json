@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-17",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-17T07:33:58Z",
+    "confidence": 0.5,
+    "issues": [
+      "strength header 'ength/functional (20min)' read as 'strength/functional' (typo; normalize.py has no rule, raw kept verbatim as label)",
+      "rounds derived: warm up 6 = 3 sets x 2 stations (6 x 60s = 6min, matches header)",
+      "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
+      "prehab tabata: rounds not stated and 5min header != standard 4min tabata, rounds left unset",
+      "strength '5/5 db row' read as 5 reps per side (perSide), not a load pair",
+      "strength 'rest as needed' -> betweenSets rider, restSec null",
+      "metcon emom x 20 over 4 numbered stations (rotate, 5 passes); station 4 = rest; 12/9cal = ♂/♀ calories",
+      "no hyrox program published",
+      "unknown movements -> custom: arch hold, double db bench press, db pull over, seated double db shoulder press, db row, double plate lu raise",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#functionaltraining",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "warmup",
+          "tags": [
+            "warmup"
+          ],
+          "label": "warm up",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 6,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "interval",
+                "workSec": 45,
+                "restSec": 15,
+                "rounds": 6,
+                "stationMode": "rotate"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "ski",
+                          "row"
+                        ],
+                        "text": "bike/ski/row"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "samson-stretch",
+                        "name": "Samson stretch",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [
+                          "handwalk + push up",
+                          "twisted cross"
+                        ],
+                        "text": "samson stretch/handwalk + push up/twisted cross"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "3 sets\n45sec on/15sec off"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nbike/ski/row\nsamson stretch/handwalk + push up/twisted cross"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 5,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "tabata"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "hollow hold"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "custom:arch hold",
+                        "name": "Arch hold",
+                        "qty": {
+                          "mode": "none"
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "arch hold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "tabata"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "prehab (5min)\ntabata\nhollow hold\narch hold"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "strength",
+          "tags": [
+            "strength",
+            "functional"
+          ],
+          "label": "ength/functional",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "sets",
+                "sets": 4,
+                "restSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:double db bench press",
+                    "name": "Double DB bench press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 double db bench press @ahap"
+                  },
+                  {
+                    "id": "custom:db pull over",
+                    "name": "DB pull over",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 db pull over @ahap"
+                  },
+                  {
+                    "id": "custom:seated double db shoulder press",
+                    "name": "Seated double DB shoulder press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "8 seated double db shoulder press @ahap"
+                  },
+                  {
+                    "id": "custom:db row",
+                    "name": "DB row",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 5
+                    },
+                    "perSide": true,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "5/5 db row @ahap"
+                  },
+                  {
+                    "id": "custom:double plate lu raise",
+                    "name": "Double plate Lu raise",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "ahap"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "8 double plate lu raises @ahap"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "betweenSets",
+                  "text": "rest as needed"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "4 sets"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "ength/functional (20min)\n4 sets\n10 double db bench press @ahap\n10 db pull over @ahap\n8 seated double db shoulder press @ahap\n5/5 db row @ahap\n8 double plate lu raises @ahap\nrest as needed"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "cal",
+              "clock": {
+                "type": "emom",
+                "everySec": 60,
+                "rounds": 20,
+                "alternate": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "stations",
+                "stations": [
+                  {
+                    "n": 1,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "ski",
+                        "name": "Ski",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "1. 12/9cal ski"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "bike",
+                        "name": "Bike",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "2. 12/9cal bike"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "repeat": 1,
+                    "rest": false,
+                    "items": [
+                      {
+                        "id": "row",
+                        "name": "Row",
+                        "qty": {
+                          "mode": "cal",
+                          "value": 12,
+                          "f": 9
+                        },
+                        "perSide": false,
+                        "load": {
+                          "mode": "none"
+                        },
+                        "mods": {},
+                        "alternatives": [],
+                        "text": "3. 12/9cal row"
+                      }
+                    ]
+                  },
+                  {
+                    "n": 4,
+                    "repeat": 1,
+                    "rest": true,
+                    "items": [],
+                    "raw": "4. rest"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "emom x 20"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "metcon (20min)\nemom x 20\n1. 12/9cal ski\n2. 12/9cal bike\n3. 12/9cal row\n4. rest\n#functionaltraining\nrpe8"
+        }
+      ]
+    }
+  ]
+}
