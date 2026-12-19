@@ -1,46 +1,56 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-18T07:33:33Z",
-    "confidence": 0.55,
+    "at": "2026-12-19T08:31:45Z",
+    "confidence": 0.35,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations (6 x 60s = 6min); prehab 6 = 3 sets x 2 stations (6 x 40s = 4min of 5min header)",
-      "warm up '/' line read as per-set rotation (alternatives list the other sets' movements)",
-      "strength '5 supersets' -> sets clock sets 5; '2-3min rest' kept as betweenSets rider, restSec null (range, no single number stated)",
-      "strength 'barbell glute bridge with deadlift weight' -> load mode none, mods.loadNote verbatim (same bar as the 66% deadlift; no kg stated)",
-      "metcon '6 rounds / for time' -> forTime rounds 6, no cap stated (capSec null)",
-      "scale 20/12 mapped onto every 24/16 KB load in order (swings, single arm kb thruster); ring rows -> pull-up",
-      "no hyrox program published",
-      "unknown movements -> custom: barbell glute bridge, single arm kb thruster",
+      "WODMARATHON: 9 workouts read as 9 metcon blocks; 'Teams of two' applies to every block (partner teams); flags event",
+      "no block headers with minutes -> block minutes null; clocks only from the lines (amrap 9min, (9min), 8min)",
+      "block 1 'amrap 9min' -> amrap 540s; 20cal ski single value (no ♂/♀ split stated)",
+      "block 3 '24/16' after 'kb goblet hold box step ups' read as KB kg (24/16 kg kettlebell), not box height cm; box height not stated",
+      "block 4 'for total reps (9min)' -> amrap 540s: 2000/1600m row then max push ups in remaining time; score = push up reps",
+      "block 5 '21-15-9 reps / YGIG' has no clock line of its own -> forTime assumed (the following 'for time' line heads block 6, like every other block)",
+      "block 7 '10 rounds / YGIG' has no 'for time' line -> forTime rounds 10 assumed",
+      "block 8 '120/105/90cal' and '2000/1750/1500kg' are 3 team tiers (presumably ♂♂ / mixed / ♀♀, not stated) -> mods.calTiers / mods.tonnageTiersKg; shoulder to overhead bar load not stated",
+      "block 8 '*emom 10 plate turkish sit ups 15/10' -> everyInterval rider 60s, plate ♂/♀ kg",
+      "block 9 'sandbag lunges (10m) 20' -> sandbag 20 kg (single load), 10m lane; 'for max reps in 8min' -> amrap 480s",
+      "unknown movements -> custom: double db bench press, kb goblet hold box step up, double db front squat, double db push press, plate turkish sit up",
+      "no hashtag / rpe line in the text; no hyrox program published",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#purestrength",
-  "rpe": "7",
-  "flags": [],
+  "hashtag": null,
+  "rpe": null,
+  "flags": [
+    "event"
+  ],
   "programs": [
     {
       "name": "class",
-      "title": null,
+      "title": "WODMARATHON",
       "blocks": [
         {
           "ordinal": 1,
           "letter": null,
-          "kind": "warmup",
+          "kind": "metcon",
           "tags": [
-            "warmup"
+            "metcon",
+            "team"
           ],
-          "label": "warm up",
+          "label": null,
           "focus": null,
-          "name": null,
+          "name": "WODMARATHON",
           "benchmark": false,
-          "minutes": 6,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
-          "partner": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
           "optional": false,
           "bonus": false,
           "segments": [
@@ -48,265 +58,80 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": null,
+              "intent": "reps",
               "clock": {
-                "type": "interval",
-                "workSec": 45,
-                "restSec": 15,
-                "rounds": 6,
-                "stationMode": "rotate"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "stations",
-                "stations": [
-                  {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "shuttle-run",
-                        "name": "Shuttle run",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "shuttle runs"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "instep-stretch-rotation",
-                        "name": "Instep stretch + rotation",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [
-                          "sumo squat stretch",
-                          "dynamic bridge"
-                        ],
-                        "text": "instep stretch + rotation/sumo squat stretch/dynamic bridge"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "3 sets\n45sec on/15sec off"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nshuttle runs\ninstep stretch + rotation/sumo squat stretch/dynamic bridge"
-        },
-        {
-          "ordinal": 2,
-          "letter": null,
-          "kind": "prehab",
-          "tags": [
-            "prehab"
-          ],
-          "label": "prehab",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": 5,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 30,
-                "restSec": 10,
-                "rounds": 6,
-                "stationMode": "rotate"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "stations",
-                "stations": [
-                  {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "good-morning",
-                        "name": "Good morning",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "implement"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "barbell good mornings"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "tuck-sit-hang",
-                        "name": "Tuck sit hang",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "tuck sit hang"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "3 sets\n30sec on/10sec off"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell good mornings\ntuck sit hang"
-        },
-        {
-          "ordinal": 3,
-          "letter": null,
-          "kind": "strength",
-          "tags": [
-            "strength"
-          ],
-          "label": "strength",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": 20,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "sets",
-                "sets": 5,
-                "reps": null,
-                "restSec": null,
-                "restBetweenRepsSec": null,
-                "groups": []
+                "type": "amrap",
+                "sec": 540,
+                "maxSec": null
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "deadlift",
-                    "name": "Deadlift",
+                    "id": "ski",
+                    "name": "Ski",
                     "qty": {
-                      "mode": "reps",
-                      "value": 8
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pct",
-                      "pct": 66,
-                      "pctOf": "1rm"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "8 deadlifts @66%"
-                  },
-                  {
-                    "id": "custom:barbell glute bridge",
-                    "name": "Barbell glute bridge",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 8
+                      "mode": "cal",
+                      "value": 20
                     },
                     "perSide": false,
                     "load": {
                       "mode": "none"
                     },
-                    "mods": {
-                      "loadNote": "with deadlift weight"
-                    },
+                    "mods": {},
                     "alternatives": [],
-                    "text": "8 barbell glute bridge with deadlift weight"
+                    "text": "20cal ski"
+                  },
+                  {
+                    "id": "wall-ball",
+                    "name": "Wall ball",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 9,
+                      "f": 6,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 wall balls 9/6"
                   }
                 ]
               },
-              "riders": [
-                {
-                  "kind": "betweenSets",
-                  "everySec": null,
-                  "text": "2-3min rest"
-                }
-              ],
+              "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "5 supersets"
+              "raw": "amrap 9min"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "strength (20min)\n5 supersets\n8 deadlifts @66%\n8 barbell glute bridge with deadlift weight\n2-3min rest"
+          "raw": "WODMARATHON\nTeams of two\namrap 9min\n20cal ski\n20 wall balls 9/6"
         },
         {
-          "ordinal": 4,
+          "ordinal": 2,
           "letter": null,
           "kind": "metcon",
           "tags": [
-            "metcon"
+            "metcon",
+            "team"
           ],
-          "label": "metcon",
+          "label": null,
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 16,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
-          "partner": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
           "optional": false,
           "bonus": false,
           "segments": [
@@ -317,7 +142,107 @@
               "intent": "time",
               "clock": {
                 "type": "forTime",
-                "rounds": 6,
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  18,
+                  15,
+                  12,
+                  9,
+                  6,
+                  3
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:double db bench press",
+                    "name": "Double DB bench press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "double db bench press 22,5/15"
+                  },
+                  {
+                    "id": "toes-to-bar",
+                    "name": "Toes to bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "toes to bar"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time\n18-15-12-9-6-3 reps"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n18-15-12-9-6-3 reps\ndouble db bench press 22,5/15\ntoes to bar"
+        },
+        {
+          "ordinal": 3,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
                 "capSec": null,
                 "roundRestSec": null,
                 "eachForTime": false
@@ -327,11 +252,31 @@
                 "mode": "rows",
                 "rows": [
                   {
+                    "id": "custom:kb goblet hold box step up",
+                    "name": "KB goblet hold box step up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 80
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 24,
+                      "f": 16,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "implement": "kb"
+                    },
+                    "alternatives": [],
+                    "text": "80 kb goblet hold box step ups 24/16"
+                  },
+                  {
                     "id": "kb-swing",
-                    "name": "KB Swing",
+                    "name": "KB swing",
                     "qty": {
                       "mode": "reps",
-                      "value": 20
+                      "value": 80
                     },
                     "perSide": false,
                     "load": {
@@ -342,73 +287,581 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "20 swings 24/16"
-                  },
+                    "text": "80 swings 24/16"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "note",
+                  "text": "*divide as needed"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n80 kb goblet hold box step ups 24/16\n80 swings 24/16\n*divide as needed"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 540,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
                   {
-                    "id": "pull-up",
-                    "name": "Pull up",
+                    "id": "row",
+                    "name": "Row",
                     "qty": {
-                      "mode": "reps",
-                      "value": 10
+                      "mode": "m",
+                      "value": 2000,
+                      "f": 1600
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "bw"
+                      "mode": "none"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "10 pull ups"
+                    "text": "2000/1600m row"
                   },
                   {
-                    "id": "custom:single arm kb thruster",
-                    "name": "Single arm KB thruster",
+                    "id": "push-up",
+                    "name": "Push up",
                     "qty": {
-                      "mode": "reps",
-                      "value": 10
+                      "mode": "max",
+                      "remaining": true,
+                      "maxUnit": "reps"
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "pair",
-                      "m": 24,
-                      "f": 16,
-                      "unit": "kg"
+                      "mode": "none"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "10 single arm kb thruster 24/16"
+                    "text": "max push ups in remaining time"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "6 rounds\nfor time"
+              "raw": "for total reps (9min)"
             }
           ],
-          "scale": [
+          "scale": [],
+          "notes": [],
+          "raw": "for total reps (9min)\n2000/1600m row\nmax push ups in remaining time"
+        },
+        {
+          "ordinal": 5,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "ygig",
+            "note": "YGIG"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
             {
-              "target": "kb-swing",
-              "options": [
-                "20/12"
-              ]
-            },
-            {
-              "target": "custom:single arm kb thruster",
-              "options": [
-                "20/12"
-              ]
-            },
-            {
-              "target": "pull-up",
-              "options": [
-                "ring rows"
-              ]
+              "role": "main",
+              "chain": null,
+              "title": "YGIG",
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  21,
+                  15,
+                  9
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "power-clean",
+                    "name": "Power clean",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 45,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "power cleans 60/45"
+                  },
+                  {
+                    "id": "burpee-over-bar",
+                    "name": "Burpee over bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "burpees over bar"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "21-15-9 reps\nYGIG"
             }
           ],
-          "notes": [
-            "scale 20/12, ring rows"
+          "scale": [],
+          "notes": [],
+          "raw": "21-15-9 reps\nYGIG\npower cleans 60/45\nburpees over bar"
+        },
+        {
+          "ordinal": 6,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
           ],
-          "raw": "metcon (16min)\n6 rounds\nfor time\n20 swings 24/16\n10 pull ups\n10 single arm kb thruster 24/16\nscale 20/12, ring rows\n#purestrength\nrpe7"
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "burpee-pull-up",
+                    "name": "Burpee pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 80
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "80 burpee pull ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n80 burpee pull ups"
+        },
+        {
+          "ordinal": 7,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "ygig",
+            "note": "YGIG"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": "YGIG",
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 10,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "db-devils-press",
+                    "name": "DB devils press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 2
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "2 double db devils press 22,5/15"
+                  },
+                  {
+                    "id": "custom:double db front squat",
+                    "name": "Double DB front squat",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "4 double db frontsquats 22,5/15"
+                  },
+                  {
+                    "id": "custom:double db push press",
+                    "name": "Double DB push press",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 6
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "double": true
+                    },
+                    "alternatives": [],
+                    "text": "6 double db push press 22,5/15"
+                  },
+                  {
+                    "id": "sit-up",
+                    "name": "Sit up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 8
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "8 sit ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "10 rounds\nYGIG"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "10 rounds\nYGIG\n2 double db devils press 22,5/15\n4 double db frontsquats 22,5/15\n6 double db push press 22,5/15\n8 sit ups"
+        },
+        {
+          "ordinal": 8,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "teams",
+            "note": "Teams of two"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "bike",
+                    "name": "Bike",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 120,
+                      "f": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {
+                      "calTiers": [
+                        120,
+                        105,
+                        90
+                      ]
+                    },
+                    "alternatives": [],
+                    "text": "120/105/90cal bike"
+                  },
+                  {
+                    "id": "shoulder-to-overhead",
+                    "name": "Shoulder to overhead",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {
+                      "tonnageTiersKg": [
+                        2000,
+                        1750,
+                        1500
+                      ]
+                    },
+                    "alternatives": [],
+                    "text": "2000/1750/1500kg\nshoulder to overhead"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "everyInterval",
+                  "everySec": 60,
+                  "items": [
+                    {
+                      "id": "custom:plate turkish sit up",
+                      "name": "Plate turkish sit up",
+                      "qty": {
+                        "mode": "reps",
+                        "value": 10
+                      },
+                      "perSide": false,
+                      "load": {
+                        "mode": "pair",
+                        "m": 15,
+                        "f": 10,
+                        "unit": "kg"
+                      },
+                      "mods": {
+                        "implement": "plate"
+                      },
+                      "alternatives": [],
+                      "text": "10 plate turkish sit ups 15/10"
+                    }
+                  ],
+                  "text": "*emom 10 plate turkish sit ups 15/10"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n120/105/90cal bike\n2000/1750/1500kg\nshoulder to overhead\n*emom 10 plate turkish sit ups 15/10"
+        },
+        {
+          "ordinal": 9,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon",
+            "team"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": {
+            "mode": "ygig",
+            "note": "*YGIG"
+          },
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 480,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "sandbag-lunge",
+                    "name": "Sandbag lunge",
+                    "qty": {
+                      "mode": "max",
+                      "maxUnit": "reps"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "kg",
+                      "kg": 20,
+                      "unit": "kg"
+                    },
+                    "mods": {
+                      "laneM": 10
+                    },
+                    "alternatives": [],
+                    "text": "sandbag lunges (10m) 20"
+                  }
+                ]
+              },
+              "riders": [
+                {
+                  "kind": "note",
+                  "text": "*YGIG"
+                }
+              ],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for max reps in 8min"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for max reps in 8min\nsandbag lunges (10m) 20\n*YGIG"
         }
       ]
     }
