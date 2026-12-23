@@ -11,7 +11,9 @@ Checks (WOD-RESOLVER-SERVICE.md §1 step 5):
   5. rotate-station intervals/emoms: rounds %% station-slot count == 0
   6. COVERAGE: every non-empty input line appears in some raw/text field.
      The single best guard against silent drops ('*' lines, into, HYROX).
-  7. confidence = 1 - weighted issues
+  7. written rests: every "2min rest" line of a block is the rest of some
+     clock or segment, and one between two parts sits on the part before it
+  8. confidence = 1 - weighted issues
 Exit 0 = publishable; exit 1 = must not publish.
 Usage: validate.py <day.json> <raw.txt>
 """
@@ -68,6 +70,33 @@ def station_slots(seg) -> int:
     return slots
 
 
+REST_LINE = re.compile(r"^(\d+)(?::(\d\d))?\s*(min|sec|s)\s*rest\b")
+
+
+def rest_errors(blk) -> list:
+    """The coach's written rests must survive as numbers, or the app's timer
+    runs straight through them (2026-12-22: 21-15-9, 2min rest, 9-15-21)."""
+    out = []
+    kept = set()
+    for seg in blk.get("segments", []):
+        ck = seg.get("clock", {})
+        kept |= {seg.get("restAfterSec"), ck.get("restSec"), ck.get("roundRestSec")}
+        for grp in ck.get("groups") or []:
+            kept.add(grp.get("restSec"))
+    for line in (blk.get("raw") or "").splitlines():
+        m = REST_LINE.match(norm(line))
+        if not m:
+            continue
+        sec = int(m[1]) * 60 + int(m[2] or 0) if m[3] == "min" else int(m[1])
+        if sec not in kept:
+            out.append(f"block {blk.get('ordinal')} rest: '{line.strip()}' is on no clock or segment")
+    segs = blk.get("segments", [])
+    for before, after in zip(segs, segs[1:]):
+        if after.get("chain") == "rest" and not before.get("restAfterSec"):
+            out.append(f"block {blk.get('ordinal')} rest: part chained by rest, but the part before has no restAfterSec")
+    return out
+
+
 def validate(day: dict, raw_text: str):
     errors, issues = [], list(day.get("resolver", {}).get("issues", []))
 
@@ -120,6 +149,11 @@ def validate(day: dict, raw_text: str):
                 if t == "amrap" and budget and ck.get("sec", 0) > budget:
                     errors.append(f"block {blk['ordinal']} amrap {ck['sec']}s > {budget}s")
 
+    # 7 - written rests
+    for prog in day.get("programs", []):
+        for blk in prog.get("blocks", []):
+            errors += rest_errors(blk)
+
     # 6 - coverage
     covered = " \n ".join(
         list(walk(day, "raw")) + list(walk(day, "text")) + list(walk(day, "title"))
@@ -142,7 +176,7 @@ def validate(day: dict, raw_text: str):
         if ln not in covered_n:
             errors.append(f"coverage: input line not represented: '{line.strip()}'")
 
-    # 7 - confidence
+    # 8 - confidence
     confidence = max(0.0, 1.0 - 0.3 * len(errors) - 0.05 * len(issues))
     return errors, issues, round(confidence, 2)
 
