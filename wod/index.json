@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-23",
+    "hash": "5a4d28f64160d6677543eb5ce3c0c2405ce4295a1cf235e5e2a6ac9acb94570c",
+    "resolvedAt": "2026-12-23T07:34:01Z",
+    "confidence": 0.65
+  },
+  {
     "date": "2026-12-22",
     "hash": "243327c333a8f5ef1d83f619d54a02733f58251237e05b4a99fa4e80a5d78242",
     "resolvedAt": "2026-12-22T07:33:56Z",

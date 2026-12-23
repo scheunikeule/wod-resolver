@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-22T07:33:56Z",
+    "at": "2026-12-23T07:34:01Z",
     "confidence": 0.65,
     "issues": [
-      "rounds derived: warm up 4 = 2 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' lines kept as one station with alternatives (fixture 2026-10-27 shape) = per-set rotation",
-      "strength: '2 frontsquats + 6 jumping squats + 2 frontsquats @78%' -> one complex in parts, 78% on the whole complex as written; text does not say whether the jumping squats are loaded",
-      "metcon: one 'for time' header over two triplets split by '2min rest' -> two forTime segments, 120s rest between; no cap stated",
-      "scale 20/12 mapped onto both 32/24 KB loads (swings and goblet lunges)",
-      "unknown movements -> custom: kb goblet bottom of squat hold, jumping squat",
+      "metcon '12 Days of Christmas': text lists rows 1-12 only and does not state how they accumulate (the format is traditionally cumulative: 1, 2-1, 3-2-1, ...) -> rows kept as written, rounds null; review",
+      "metcon: no clock line in the text -> forTime assumed; no cap stated (capSec null), block minutes 50 from header",
+      "rounds derived: prehab tabata 8 = 4min / (20s+10s) standard tabata cycle; hollow hold / arch hold alternate",
+      "box jump overs: box height not stated",
+      "scale 40/30 mapped onto all five 60/45 barbell loads; 'pull ups, ring rows' -> chest to bar pull ups; 'elevated hspu, push ups' -> handstand push ups; 'burpee pull up' -> bar muscle ups",
+      "unknown movements -> custom: dynamic warm up, arch hold",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#legslegslegs",
-  "rpe": "8",
+  "hashtag": "#12daysofchristmal",
+  "rpe": "9",
   "flags": [],
   "programs": [
     {
@@ -35,98 +35,6 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 6,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 45,
-                "restSec": 15,
-                "rounds": 4,
-                "stationMode": "rotate"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "stations",
-                "stations": [
-                  {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "erg",
-                        "name": "Erg (choice)",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [
-                          "ski"
-                        ],
-                        "text": "row/ski"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "sumo-squat-stretch",
-                        "name": "Sumo squat stretch",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [
-                          "lateral squat stretch"
-                        ],
-                        "text": "sumo squat stretch/lateral squat stretch"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "2 sets\n45sec on/15sec off"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "warm up (6min)\n2 sets\n45sec on/15sec off\nrow/ski\nsumo squat stretch/lateral squat stretch"
-        },
-        {
-          "ordinal": 2,
-          "letter": null,
-          "kind": "prehab",
-          "tags": [
-            "prehab"
-          ],
-          "label": "prehab",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
           "minutes": 5,
           "series": null,
           "cycleNote": null,
@@ -140,11 +48,64 @@
               "title": null,
               "intent": null,
               "clock": {
-                "type": "interval",
-                "workSec": 30,
-                "restSec": 10,
-                "rounds": 6,
-                "stationMode": "rotate"
+                "type": "none"
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "custom:dynamic warm up",
+                    "name": "Dynamic warm up",
+                    "qty": {
+                      "mode": "none"
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "dynamic warm up"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "dynamic warm up"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "warm up (5min)\ndynamic warm up"
+        },
+        {
+          "ordinal": 2,
+          "letter": null,
+          "kind": "prehab",
+          "tags": [
+            "prehab"
+          ],
+          "label": "prehab",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 4,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": null,
+              "clock": {
+                "type": "tabata",
+                "rounds": 8
               },
               "scheme": null,
               "work": {
@@ -156,8 +117,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "kb-twist",
-                        "name": "KB twist",
+                        "id": "hollow-hold",
+                        "name": "Hollow hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -167,7 +128,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "kb twist"
+                        "text": "hollow hold"
                       }
                     ]
                   },
@@ -177,8 +138,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "custom:kb goblet bottom of squat hold",
-                        "name": "KB goblet bottom of squat hold",
+                        "id": "custom:arch hold",
+                        "name": "Arch hold",
                         "qty": {
                           "mode": "none"
                         },
@@ -188,7 +149,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "kb goblet bottom of squat hold"
+                        "text": "arch hold"
                       }
                     ]
                   }
@@ -197,95 +158,15 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3 sets\n30sec on/10sec off"
+              "raw": "tabata"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nkb twist\nkb goblet bottom of squat hold"
+          "raw": "prehab (4min)\ntabata\nhollow hold\narch hold"
         },
         {
           "ordinal": 3,
-          "letter": null,
-          "kind": "strength",
-          "tags": [
-            "strength"
-          ],
-          "label": "strength",
-          "focus": "frontsquats",
-          "name": null,
-          "benchmark": false,
-          "minutes": 20,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "heavy",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "emom",
-                "everySec": 180,
-                "rounds": 5,
-                "alternate": false,
-                "ranges": []
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "front-squat",
-                    "name": "Front squat + jumping squat complex",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 1
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pct",
-                      "pct": 78,
-                      "pctOf": "1rm"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "2 frontsquats + 6 jumping squats + 2 frontsquats @78%",
-                    "parts": [
-                      {
-                        "id": "front-squat",
-                        "name": "Front squat",
-                        "reps": 2
-                      },
-                      {
-                        "id": "custom:jumping squat",
-                        "name": "Jumping squat",
-                        "reps": 6
-                      },
-                      {
-                        "id": "front-squat",
-                        "name": "Front squat",
-                        "reps": 2
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "frontsquats\nevery 3min x 5"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "strength (20min)\nfrontsquats\nevery 3min x 5\n2 frontsquats + 6 jumping squats + 2 frontsquats @78%"
-        },
-        {
-          "ordinal": 4,
           "letter": null,
           "kind": "metcon",
           "tags": [
@@ -293,9 +174,9 @@
           ],
           "label": "metcon",
           "focus": null,
-          "name": null,
+          "name": "12 Days of Christmas",
           "benchmark": false,
-          "minutes": 20,
+          "minutes": 50,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -314,111 +195,52 @@
                 "roundRestSec": null,
                 "eachForTime": false
               },
-              "scheme": {
-                "type": "descending",
-                "steps": [
-                  21,
-                  15,
-                  9
-                ],
-                "unit": "reps",
-                "by": null,
-                "appliesTo": "all",
-                "scaled": null,
-                "pcts": null
-              },
+              "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "row",
-                    "name": "Row",
-                    "qty": {
-                      "mode": "cal",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "row (cal)"
-                  },
-                  {
-                    "id": "toes-to-bar",
-                    "name": "Toes to Bar",
+                    "id": "power-clean",
+                    "name": "Power clean",
                     "qty": {
                       "mode": "reps",
-                      "value": null
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "toes to bar"
-                  },
-                  {
-                    "id": "kb-swing",
-                    "name": "KB Swing",
-                    "qty": {
-                      "mode": "reps",
-                      "value": null
+                      "value": 1
                     },
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 32,
-                      "f": 24,
+                      "m": 60,
+                      "f": 45,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "swings 32/24"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": 120,
-              "raw": "for time\n21-15-9 reps\nrow (cal)\ntoes to bar\nswings 32/24\n2min rest"
-            },
-            {
-              "role": "main",
-              "chain": "rest",
-              "title": null,
-              "intent": "time",
-              "clock": {
-                "type": "forTime",
-                "rounds": null,
-                "capSec": null,
-                "roundRestSec": null,
-                "eachForTime": false
-              },
-              "scheme": {
-                "type": "ascending",
-                "steps": [
-                  9,
-                  15,
-                  21
-                ],
-                "unit": "reps",
-                "by": null,
-                "appliesTo": "all",
-                "scaled": null,
-                "pcts": null
-              },
-              "work": {
-                "mode": "rows",
-                "rows": [
+                    "text": "1 power clean 60/45"
+                  },
                   {
-                    "id": "ski",
-                    "name": "Ski",
+                    "id": "front-squat",
+                    "name": "Front squat",
                     "qty": {
-                      "mode": "cal",
-                      "value": null
+                      "mode": "reps",
+                      "value": 2
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 45,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "2 frontsquats 60/45"
+                  },
+                  {
+                    "id": "chest-to-bar-pull-up",
+                    "name": "Chest to bar pull up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 3
                     },
                     "perSide": false,
                     "load": {
@@ -426,14 +248,80 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "ski (cal)"
+                    "text": "3 chest to bar pull ups"
+                  },
+                  {
+                    "id": "handstand-push-up",
+                    "name": "Handstand push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 4
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "4 handstand push ups"
+                  },
+                  {
+                    "id": "shoulder-to-overhead",
+                    "name": "Shoulder to overhead",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 5
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 45,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "5 shoulder to overhead 60/45"
+                  },
+                  {
+                    "id": "front-rack-lunge",
+                    "name": "Alt front rack lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 6
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 60,
+                      "f": 45,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "6 alt frontrack lunges 60/45"
+                  },
+                  {
+                    "id": "burpee-over-bar",
+                    "name": "Burpee over bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 7
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "7 burpees over bar"
                   },
                   {
                     "id": "push-up",
                     "name": "Push Up",
                     "qty": {
                       "mode": "reps",
-                      "value": null
+                      "value": 8
                     },
                     "perSide": false,
                     "load": {
@@ -441,51 +329,122 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "push ups"
+                    "text": "8 push ups"
                   },
                   {
-                    "id": "kb-goblet-lunge",
-                    "name": "Alt KB Goblet Lunge",
+                    "id": "box-jump-over",
+                    "name": "Box jump over",
                     "qty": {
                       "mode": "reps",
-                      "value": null
+                      "value": 9
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "9 box jump overs"
+                  },
+                  {
+                    "id": "toes-to-bar",
+                    "name": "Toes to Bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 toes to bar"
+                  },
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 11
                     },
                     "perSide": false,
                     "load": {
                       "mode": "pair",
-                      "m": 32,
-                      "f": 24,
+                      "m": 60,
+                      "f": 45,
                       "unit": "kg"
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "alt kb goblet lunges 32/24"
+                    "text": "11 thruster 60/45"
+                  },
+                  {
+                    "id": "bar-muscle-up",
+                    "name": "Bar muscle up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 bar muscle ups"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "9-15-21 reps\nski (cal)\npush ups\nalt kb goblet lunges 32/24"
+              "raw": "\"12 Days of Christmas\"\n1 power clean 60/45\n2 frontsquats 60/45\n3 chest to bar pull ups\n4 handstand push ups\n5 shoulder to overhead 60/45\n6 alt frontrack lunges 60/45\n7 burpees over bar\n8 push ups\n9 box jump overs\n10 toes to bar\n11 thruster 60/45\n12 bar muscle ups"
             }
           ],
           "scale": [
             {
-              "target": "toes-to-bar",
+              "target": "power-clean",
               "options": [
-                "knee raises"
+                "40/30"
               ]
             },
             {
-              "target": "kb-swing",
+              "target": "front-squat",
               "options": [
-                "20/12"
+                "40/30"
               ]
             },
             {
-              "target": "kb-goblet-lunge",
+              "target": "shoulder-to-overhead",
               "options": [
-                "20/12"
+                "40/30"
+              ]
+            },
+            {
+              "target": "front-rack-lunge",
+              "options": [
+                "40/30"
+              ]
+            },
+            {
+              "target": "thruster",
+              "options": [
+                "40/30"
+              ]
+            },
+            {
+              "target": "chest-to-bar-pull-up",
+              "options": [
+                "pull ups",
+                "ring rows"
+              ]
+            },
+            {
+              "target": "handstand-push-up",
+              "options": [
+                "elevated hspu",
+                "push ups"
               ]
             },
             {
@@ -493,12 +452,24 @@
               "options": [
                 "kneeling push ups"
               ]
+            },
+            {
+              "target": "toes-to-bar",
+              "options": [
+                "knee raises"
+              ]
+            },
+            {
+              "target": "bar-muscle-up",
+              "options": [
+                "burpee pull up"
+              ]
             }
           ],
           "notes": [
-            "scale knee raises, 20/12, kneeling push ups"
+            "scale 40/30, pull ups, ring rows, elevated hspu, push ups, kneeling push ups, knee raises, burpee pull up"
           ],
-          "raw": "metcon (20min)\nfor time\n21-15-9 reps\nrow (cal)\ntoes to bar\nswings 32/24\n2min rest\n9-15-21 reps\nski (cal)\npush ups\nalt kb goblet lunges 32/24\nscale knee raises, 20/12, kneeling push ups\n#legslegslegs\nrpe8"
+          "raw": "metcon (50min)\n\"12 Days of Christmas\"\n1 power clean 60/45\n2 frontsquats 60/45\n3 chest to bar pull ups\n4 handstand push ups\n5 shoulder to overhead 60/45\n6 alt frontrack lunges 60/45\n7 burpees over bar\n8 push ups\n9 box jump overs\n10 toes to bar\n11 thruster 60/45\n12 bar muscle ups\nscale 40/30, pull ups, ring rows, elevated hspu, push ups, kneeling push ups, knee raises, burpee pull up\n#12daysofchristmal\nrpe9"
         }
       ]
     }
