@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-22",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "fixture (published nightly resolve, metcon block only)",
+    "at": "2026-12-22T07:33:56Z",
+    "confidence": 0.65,
+    "issues": [
+      "metcon: one 'for time' header over two triplets split by '2min rest' -> two forTime segments, 120s rest between; no cap stated",
+      "scale 20/12 mapped onto both 32/24 KB loads (swings and goblet lunges)"
+    ]
+  },
+  "hashtag": "#legslegslegs",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "descending",
+                "steps": [
+                  21,
+                  15,
+                  9
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "row (cal)"
+                  },
+                  {
+                    "id": "toes-to-bar",
+                    "name": "Toes to Bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "toes to bar"
+                  },
+                  {
+                    "id": "kb-swing",
+                    "name": "KB Swing",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 32,
+                      "f": 24,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "swings 32/24"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "for time\n21-15-9 reps\nrow (cal)\ntoes to bar\nswings 32/24\n2min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": {
+                "type": "ascending",
+                "steps": [
+                  9,
+                  15,
+                  21
+                ],
+                "unit": "reps",
+                "by": null,
+                "appliesTo": "all",
+                "scaled": null,
+                "pcts": null
+              },
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "ski",
+                    "name": "Ski",
+                    "qty": {
+                      "mode": "cal",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "ski (cal)"
+                  },
+                  {
+                    "id": "push-up",
+                    "name": "Push Up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "push ups"
+                  },
+                  {
+                    "id": "kb-goblet-lunge",
+                    "name": "Alt KB Goblet Lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": null
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 32,
+                      "f": 24,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "alt kb goblet lunges 32/24"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "9-15-21 reps\nski (cal)\npush ups\nalt kb goblet lunges 32/24"
+            }
+          ],
+          "scale": [
+            {
+              "target": "toes-to-bar",
+              "options": [
+                "knee raises"
+              ]
+            },
+            {
+              "target": "kb-swing",
+              "options": [
+                "20/12"
+              ]
+            },
+            {
+              "target": "kb-goblet-lunge",
+              "options": [
+                "20/12"
+              ]
+            },
+            {
+              "target": "push-up",
+              "options": [
+                "kneeling push ups"
+              ]
+            }
+          ],
+          "notes": [
+            "scale knee raises, 20/12, kneeling push ups"
+          ],
+          "raw": "metcon (20min)\nfor time\n21-15-9 reps\nrow (cal)\ntoes to bar\nswings 32/24\n2min rest\n9-15-21 reps\nski (cal)\npush ups\nalt kb goblet lunges 32/24\nscale knee raises, 20/12, kneeling push ups\n#legslegslegs\nrpe8"
+        }
+      ]
+    }
+  ]
+}

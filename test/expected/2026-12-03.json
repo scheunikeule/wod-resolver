@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-03",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "fixture (published nightly resolve, metcon block only)",
+    "at": "2026-12-03T07:39:38Z",
+    "confidence": 0.45,
+    "issues": [
+      "metcon: one for-time clock, three 2-round parts chained with 2min rest (restAfterSec 120); capSec null (no cap stated); 20min is block window",
+      "metcon '10 double db burpees 22,5/15' read as pair 22.5/15 kg (dumbbells)",
+      "scale mapped loads in order: 6/4 -> wall balls 9/6, 15/10 -> double db 22,5/15 (hang power clean & jerks + burpees)"
+    ]
+  },
+  "hashtag": "#skillskillskill",
+  "rpe": "8",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 20,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 2,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20/15cal row"
+                  },
+                  {
+                    "id": "wall-ball",
+                    "name": "Wall ball",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 30
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 9,
+                      "f": 6,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "30 wall balls 9/6"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "for time\n2 rounds\n2min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 2,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20/15cal row"
+                  },
+                  {
+                    "id": "custom:double db hang power clean & jerk",
+                    "name": "Double DB hang power clean & jerk",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 20
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20 double db hang power clean & jerks 22,5/15"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 120,
+              "raw": "2 rounds\n2min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": 2,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 20,
+                      "f": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "20/15cal row"
+                  },
+                  {
+                    "id": "custom:double db burpee",
+                    "name": "Double DB burpee",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 10
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 22.5,
+                      "f": 15,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "10 double db burpees 22,5/15"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "2 rounds"
+            }
+          ],
+          "scale": [
+            {
+              "target": "wall-ball 9/6",
+              "options": [
+                "6/4"
+              ]
+            },
+            {
+              "target": "load 22,5/15",
+              "options": [
+                "15/10"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 6/4, 15/10"
+          ],
+          "raw": "metcon (20min)\nfor time\n2 rounds\n20/15cal row\n30 wall balls 9/6\n2min rest\n2 rounds\n20/15cal row\n20 double db hang power clean & jerks 22,5/15\n2min rest\n2 rounds\n20/15cal row\n10 double db burpees 22,5/15\nscale 6/4, 15/10\n#skillskillskill\nrpe8"
+        }
+      ]
+    }
+  ]
+}

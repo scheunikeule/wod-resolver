@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-26",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "fixture (published nightly resolve, metcon block only)",
+    "at": "2026-11-26T08:31:50Z",
+    "confidence": 0.55,
+    "issues": [
+      "metcon: two amrap 10min segments chained by '1min rest' (21min total); 12/9cal = cal ♂/♀"
+    ]
+  },
+  "hashtag": "#skillskillskill",
+  "rpe": "7",
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 21,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 600,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "ski",
+                    "name": "Ski erg",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 12,
+                      "f": 9
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12/9cal ski"
+                  },
+                  {
+                    "id": "toes-to-bar",
+                    "name": "Toes to bar",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 toes to bar"
+                  },
+                  {
+                    "id": "handstand-push-up",
+                    "name": "Handstand push up",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 handstand push ups"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": 60,
+              "raw": "amrap 10min\n1min rest"
+            },
+            {
+              "role": "main",
+              "chain": "rest",
+              "title": null,
+              "intent": "reps",
+              "clock": {
+                "type": "amrap",
+                "sec": 600,
+                "maxSec": null
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "bike",
+                    "name": "Bike",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 12,
+                      "f": 9
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12/9cal bike"
+                  },
+                  {
+                    "id": "alternating-lunge",
+                    "name": "Alternating lunge",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 24
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "24 alt lunges"
+                  },
+                  {
+                    "id": "burpee-over-line",
+                    "name": "Burpee over line",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 12
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "12 burpees over line"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "amrap 10min"
+            }
+          ],
+          "scale": [
+            {
+              "target": "toes-to-bar",
+              "options": [
+                "knee raises"
+              ]
+            },
+            {
+              "target": "handstand-push-up",
+              "options": [
+                "elevated hspu",
+                "hand release push ups"
+              ]
+            }
+          ],
+          "notes": [
+            "scale knee raises, elevated hspu, hand release push ups"
+          ],
+          "raw": "metcon (21min)\namrap 10min\n12/9cal ski\n12 toes to bar\n12 handstand push ups\n1min rest\namrap 10min\n12/9cal bike\n24 alt lunges\n12 burpees over line\nscale knee raises, elevated hspu, hand release push ups\n#skillskillskill\nrpe7"
+        }
+      ]
+    }
+  ]
+}
