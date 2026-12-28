@@ -11,7 +11,8 @@
       "metcon: 'GTD mod Finale' kept as block name; single pass of 6 rows, rounds null (not stated)",
       "scale '45/30' mapped to barbell load (deadlift/S2O/front squat 60/45); 'ring rows' mapped to pull ups",
       "hyrox warm up: '3sets' has no work/rest seconds in text -> sets clock with null timing; slash lines kept as per-set rotation (mods.rotation=perSet, alternatives)",
-      "hyrox emom x 42 over 7 stations (6 passes); 12/9cal read as cal ♂/♀; 60/50 after burpee box jump over = box height cm"
+      "hyrox emom x 42 over 7 stations (6 passes); 12/9cal read as cal ♂/♀; 60/50 after burpee box jump over = box height cm",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#lowerbodypull",
@@ -483,8 +484,8 @@
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "erg",
-                    "name": "Erg (per-set choice)",
+                    "id": "ski",
+                    "name": "Ski",
                     "qty": {
                       "mode": "none"
                     },

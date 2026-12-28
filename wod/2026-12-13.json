@@ -14,7 +14,8 @@
    "conditioning: 'rpe 8' read as per-movement effort target (load mode rpe); no day-level hashtag / rpe line",
    "unknown movements -> custom: side plank, plank hold",
    "no warm up/prehab/conditioning minutes in headers; no hyrox program published",
-   "movement ids unverified: prompt/catalog.json absent in repo"
+   "movement ids unverified: prompt/catalog.json absent in repo",
+   "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
   ]
  },
  "hashtag": null,
@@ -65,8 +66,8 @@
           "rest": false,
           "items": [
            {
-            "id": "erg",
-            "name": "Erg (choice)",
+            "id": "row",
+            "name": "Row",
             "qty": {
              "mode": "none"
             },

@@ -6,7 +6,9 @@
   "by": "hand-claude-fable-5",
   "at": "2026-10-29T12:00:00Z",
   "confidence": 1.0,
-  "issues": []
+  "issues": [
+   "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
+  ]
  },
  "hashtag": "#leglegslegs",
  "rpe": "8",
@@ -480,8 +482,8 @@
           "rest": false,
           "items": [
            {
-            "id": "erg",
-            "name": "Erg (choice)",
+            "id": "row",
+            "name": "Row",
             "qty": {
              "mode": "none"
             },

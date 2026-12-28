@@ -11,7 +11,8 @@
       "rounds derived: prehab 6 = 3sets x 2 stations",
       "rounds derived: conditioning 18 = 3 rounds x 3 numbered stations x 2x each (2min on/2min off = 72min total, no block minutes stated)",
       "conditioning 'in teams of two': partner split of the 2min on/2min off windows not stated — partner.mode teams, note verbatim",
-      "movement ids unverified: prompt/catalog.json absent in repo (erg, down-dog-seal, plank-hold, tuck-up, row, ski, bike)"
+      "movement ids unverified: prompt/catalog.json absent in repo (erg, down-dog-seal, plank-hold, tuck-up, row, ski, bike)",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": null,
@@ -62,8 +63,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

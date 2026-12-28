@@ -132,7 +132,7 @@
               "work": {
                 "mode": "stations",
                 "stations": [
-                  { "n": 1, "repeat": 1, "rest": false, "items": [ { "id": "erg", "name": "Erg (choice)", "qty": { "mode": "none" }, "perSide": false, "load": { "mode": "none" }, "mods": {}, "alternatives": ["ski"], "text": "row/ski" } ] },
+                  { "n": 1, "repeat": 1, "rest": false, "items": [ { "id": "row", "name": "Row", "qty": { "mode": "none" }, "perSide": false, "load": { "mode": "none" }, "mods": {}, "alternatives": ["ski"], "text": "row/ski" } ] },
                   { "n": 2, "repeat": 1, "rest": false, "items": [ { "id": "down-up", "name": "Down up", "qty": { "mode": "none" }, "perSide": false, "load": { "mode": "none" }, "mods": {}, "alternatives": [], "text": "down ups" } ] },
                   { "n": 3, "repeat": 1, "rest": false, "items": [ { "id": "samson-stretch", "name": "Samson stretch", "qty": { "mode": "none" }, "perSide": false, "load": { "mode": "none" }, "mods": {}, "alternatives": ["handwalk+push up"], "text": "samson stretch/handwalk+push up" } ] }
                 ]

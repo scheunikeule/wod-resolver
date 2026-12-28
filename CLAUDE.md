@@ -35,6 +35,11 @@ the issue "rounds derived").
   the SAME on-window (fixed work + max-in-remaining).
 - `/side` is per side, never a rotation. A slash in warm-up/prehab station
   lines is a per-set rotation. A slash elsewhere is the athlete's alternative.
+  Either way every movement keeps its own name: the first one named is the
+  `id`, the others go to `alternatives` in written order (the app rotates them
+  per set). Never merge machines into a generic `erg` / "Erg (choice)": with
+  `row/ski/bike` athletes switch machines each round and start on whichever is
+  free (Scheuni, 2026-12-28).
 - `60/50` after box jumps / step-ups / box jump overs is BOX HEIGHT in cm.
   `9/6` after wall balls / medball work is the ball in kg. Otherwise a pair is
   ♂/♀ kg (comma decimals possible: `22,5/15`), and ♂ ≥ ♀ — if written
