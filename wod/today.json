@@ -1,22 +1,21 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-27T07:33:52Z",
-    "confidence": 0.7,
+    "at": "2026-12-28T07:33:34Z",
+    "confidence": 0.75,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3sets x 2 stations",
-      "warm up '/' lines kept as one station with alternatives (fixture 2026-10-27 erg shape) = per-set rotation",
-      "conditioning: erg slash lines read as athlete's choice, set counts kept as written (2 / 3 / 4) because the text does not say 'each' (unlike 2026-12-20); if every erg is meant to get all sets, rounds would be 6 / 9 / 12 — review",
-      "conditioning: parts 1./2./3. have their own clocks -> sequential segments chained 'then', not a station rotation; no distance/cal targets stated",
-      "no block header minutes, no hashtag / rpe line; no hyrox program published",
+      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
+      "warm up '/' line kept as one station with alternatives (fixture 2026-10-27 shape) = per-set rotation",
+      "metcon: no clock line in the text -> forTime assumed; no cap stated (capSec null), block minutes 16 from header",
+      "unknown movement -> custom: wall squat",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": null,
-  "rpe": null,
+  "hashtag": "#upperbodypush",
+  "rpe": "8",
   "flags": [],
   "programs": [
     {
@@ -34,7 +33,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": null,
+          "minutes": 6,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -63,8 +62,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },
@@ -73,11 +72,8 @@
                           "mode": "none"
                         },
                         "mods": {},
-                        "alternatives": [
-                          "bike",
-                          "ski"
-                        ],
-                        "text": "row/bike/ski"
+                        "alternatives": [],
+                        "text": "row"
                       }
                     ]
                   },
@@ -98,10 +94,10 @@
                         },
                         "mods": {},
                         "alternatives": [
-                          "lat stretch",
-                          "sumo squat stretch"
+                          "handwalk + push up",
+                          "dynamic bridge"
                         ],
-                        "text": "instep stretch+rotation/lat stretch/sumo squat stretch"
+                        "text": "instep stretch + rotation/handwalk + push up/dynamic bridge"
                       }
                     ]
                   }
@@ -115,7 +111,7 @@
           ],
           "scale": [],
           "notes": [],
-          "raw": "warm up\n3 sets\n45sec on/15sec off\nrow/bike/ski\ninstep stretch+rotation/lat stretch/sumo squat stretch"
+          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\nrow\ninstep stretch + rotation/handwalk + push up/dynamic bridge"
         },
         {
           "ordinal": 2,
@@ -128,7 +124,7 @@
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": null,
+          "minutes": 5,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -157,8 +153,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "tuck-up",
-                        "name": "Tuck up",
+                        "id": "rower-pike-up",
+                        "name": "Rower pike up",
                         "qty": {
                           "mode": "none"
                         },
@@ -168,7 +164,7 @@
                         },
                         "mods": {},
                         "alternatives": [],
-                        "text": "tuck ups"
+                        "text": "rower pike ups"
                       }
                     ]
                   },
@@ -178,8 +174,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "top-push-up-hold",
-                        "name": "Top-of-push-up hold",
+                        "id": "custom:wall squat",
+                        "name": "Wall squat",
                         "qty": {
                           "mode": "none"
                         },
@@ -187,9 +183,12 @@
                         "load": {
                           "mode": "none"
                         },
-                        "mods": {},
+                        "mods": {
+                          "pauseSec": 2,
+                          "pausePosition": "bottom"
+                        },
                         "alternatives": [],
-                        "text": "top of push up hold"
+                        "text": "wall squats with 2sec pause in bottom"
                       }
                     ]
                   }
@@ -198,25 +197,25 @@
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "3sets\n30sec on/10sec off"
+              "raw": "3 sets\n30sec on/10sec off"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "prehab\n3sets\n30sec on/10sec off\ntuck ups\ntop of push up hold"
+          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nrower pike ups\nwall squats with 2sec pause in bottom"
         },
         {
           "ordinal": 3,
           "letter": null,
-          "kind": "conditioning",
+          "kind": "strength",
           "tags": [
-            "conditioning"
+            "strength"
           ],
-          "label": "conditioning",
-          "focus": null,
+          "label": "strength",
+          "focus": "benchpress",
           "name": null,
           "benchmark": false,
-          "minutes": null,
+          "minutes": 20,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -229,124 +228,231 @@
               "title": null,
               "intent": null,
               "clock": {
-                "type": "interval",
-                "workSec": 480,
-                "restSec": 120,
-                "rounds": 2,
-                "stationMode": "long"
+                "type": "emom",
+                "everySec": 180,
+                "rounds": 5,
+                "alternate": false,
+                "ranges": []
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "erg",
-                    "name": "Erg (choice)",
+                    "id": "bench-press",
+                    "name": "Bench press",
                     "qty": {
-                      "mode": "none"
+                      "mode": "reps",
+                      "value": 6
                     },
                     "perSide": false,
                     "load": {
-                      "mode": "none"
+                      "mode": "pct",
+                      "pct": 76,
+                      "pctOf": "1rm"
                     },
                     "mods": {},
-                    "alternatives": [
-                      "ski",
-                      "row"
-                    ],
-                    "text": "bike/ski/row"
+                    "alternatives": [],
+                    "text": "6 reps @76%"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "1. 2 sets\n8min on/2min off\nbike/ski/row"
-            },
-            {
-              "role": "main",
-              "chain": "then",
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 120,
-                "restSec": 60,
-                "rounds": 3,
-                "stationMode": "long"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "erg",
-                    "name": "Erg (choice)",
-                    "qty": {
-                      "mode": "none"
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [
-                      "row",
-                      "bike"
-                    ],
-                    "text": "ski/row/bike"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "2. 3 sets\n2min on/1min off\nski/row/bike"
-            },
-            {
-              "role": "main",
-              "chain": "then",
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 60,
-                "restSec": 30,
-                "rounds": 4,
-                "stationMode": "long"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "erg",
-                    "name": "Erg (choice)",
-                    "qty": {
-                      "mode": "none"
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [
-                      "bike",
-                      "ski"
-                    ],
-                    "text": "row/bike/ski"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "3. 4 sets\n1min on/30sec off\nrow/bike/ski"
+              "raw": "benchpress\nevery 3min x 5"
             }
           ],
           "scale": [],
           "notes": [],
-          "raw": "conditioning\n1. 2 sets\n8min on/2min off\nbike/ski/row\n2. 3 sets\n2min on/1min off\nski/row/bike\n3. 4 sets\n1min on/30sec off\nrow/bike/ski"
+          "raw": "strength (20min)\nbenchpress\nevery 3min x 5\n6 reps @76%"
+        },
+        {
+          "ordinal": 4,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": "metcon",
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": 16,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 27
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "27cal row"
+                  },
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 27
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "27 thruster 40/30"
+                  },
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 21
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "21cal row"
+                  },
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 21
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "21 thruster 40/30"
+                  },
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "15cal row"
+                  },
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 15
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "15 thruster 40/30"
+                  },
+                  {
+                    "id": "row",
+                    "name": "Row",
+                    "qty": {
+                      "mode": "cal",
+                      "value": 9
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "9cal row"
+                  },
+                  {
+                    "id": "thruster",
+                    "name": "Thruster",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 9
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "pair",
+                      "m": 40,
+                      "f": 30,
+                      "unit": "kg"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "9 thruster 40/30"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "27cal row\n27 thruster 40/30\n21cal row\n21 thruster 40/30\n15cal row\n15 thruster 40/30\n9cal row\n9 thruster 40/30"
+            }
+          ],
+          "scale": [
+            {
+              "target": "thruster",
+              "options": [
+                "30/20"
+              ]
+            }
+          ],
+          "notes": [
+            "scale 30/20"
+          ],
+          "raw": "metcon (16min)\n27cal row\n27 thruster 40/30\n21cal row\n21 thruster 40/30\n15cal row\n15 thruster 40/30\n9cal row\n9 thruster 40/30\nscale 30/20\n#upperbodypush\nrpe8"
         }
       ]
     }
