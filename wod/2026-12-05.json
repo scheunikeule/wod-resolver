@@ -16,7 +16,8 @@
       "scale mapped loads first (45/30 -> 60/45 barbell: power clean, power snatch, front squat, shoulder to overhead), then kneeling push ups -> push ups, ring rows -> pull ups, knee raises -> toes to bar",
       "no hyrox program published",
       "unknown movements -> custom: down up, instep stretch + rotation, barbell turkish sit up, partner sit up",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#teamday",
@@ -67,8 +68,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "ski",
+                        "name": "Ski",
                         "qty": {
                           "mode": "none"
                         },

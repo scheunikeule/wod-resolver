@@ -13,7 +13,8 @@
       "conditioning: parts 1./2. are sequential segments chained 'then'; no distance/cal targets stated (qty none); no block minutes stated",
       "unknown movements -> custom: plank up, single leg alt v-up",
       "no block header minutes, no hashtag / rpe line; no hyrox program published",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": null,
@@ -64,8 +65,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

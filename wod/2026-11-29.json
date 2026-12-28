@@ -13,7 +13,8 @@
       "warm up '/' lines read as per-set rotation (alternatives list the other sets' movements)",
       "unknown movements -> custom: handwalk + push up",
       "no hashtag / rpe line in the text; no hyrox program published",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": null,
@@ -64,8 +65,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

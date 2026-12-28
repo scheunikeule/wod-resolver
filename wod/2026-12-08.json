@@ -15,7 +15,8 @@
       "scale '15/10' mapped as load scale for the 22,5/15 db movements",
       "hyrox conditioning: every 5min x 8 = emom 300s x 8, 2 rotating stations; unnumbered lines '1000/800m bike' and '250/200m row' bundled into the preceding numbered station",
       "unknown movements -> custom: wall squat, double db side bend",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#overheadsquats",
@@ -505,8 +506,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

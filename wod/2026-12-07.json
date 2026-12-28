@@ -13,7 +13,8 @@
       "scale '60/40' mapped to deadlift 102/70; 'elevated hspu, hand release push ups' -> handstand push up; 'ring rows' -> pull up; 'single unders (x2)' -> double under",
       "hyrox conditioning: three 12min amraps; '2min rest' lines modelled as restAfterSec 120, next segment chained 'rest'",
       "unknown movements -> custom: nose to wall handstand hold, medball hollow hold, burpee over sandbag, burpee over kb, burpee over medball",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#benchmark",
@@ -386,8 +387,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "bike",
+                        "name": "Bike",
                         "qty": {
                           "mode": "none"
                         },

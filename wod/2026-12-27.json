@@ -12,7 +12,8 @@
       "conditioning: erg slash lines read as athlete's choice, set counts kept as written (2 / 3 / 4) because the text does not say 'each' (unlike 2026-12-20); if every erg is meant to get all sets, rounds would be 6 / 9 / 12 — review",
       "conditioning: parts 1./2./3. have their own clocks -> sequential segments chained 'then', not a station rotation; no distance/cal targets stated",
       "no block header minutes, no hashtag / rpe line; no hyrox program published",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": null,
@@ -63,8 +64,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },
@@ -240,8 +241,8 @@
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "erg",
-                    "name": "Erg (choice)",
+                    "id": "bike",
+                    "name": "Bike",
                     "qty": {
                       "mode": "none"
                     },
@@ -280,8 +281,8 @@
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "erg",
-                    "name": "Erg (choice)",
+                    "id": "ski",
+                    "name": "Ski",
                     "qty": {
                       "mode": "none"
                     },
@@ -320,8 +321,8 @@
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "erg",
-                    "name": "Erg (choice)",
+                    "id": "row",
+                    "name": "Row",
                     "qty": {
                       "mode": "none"
                     },

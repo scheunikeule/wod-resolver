@@ -14,7 +14,8 @@
       "scale '6/4' mapped to wall ball kg, '30/20' mapped to hang power snatch barbell load (loads in order)",
       "hyrox conditioning: 4 rounds x 7 numbered stations (rotate) = 28 intervals of 60/30s; station 7 rest; 'sb lunges' read as sandbag lunges",
       "unknown movement 'medball twist' -> custom:medball twist",
-      "movement ids unverified: prompt/catalog.json absent in repo (hang-power-snatch new id)"
+      "movement ids unverified: prompt/catalog.json absent in repo (hang-power-snatch new id)",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#weloveitheavy",
@@ -456,8 +457,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

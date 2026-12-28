@@ -15,7 +15,8 @@
       "hyrox conditioning 'every 5min x 9' -> emom 300s x 9 over 3 rotating stations (3 passes); unnumbered lines under 1./2./3. read as the station's bundle; 9/6 after wall balls = ball kg",
       "hyrox prehab 'mebdall plank hold' typo kept verbatim, read as medball plank hold",
       "unknown movements -> custom: barbell top of press hold, medball hollow hold, medball plank hold",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#upperbodypush",
@@ -438,8 +439,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },

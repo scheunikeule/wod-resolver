@@ -13,7 +13,8 @@
       "metcon: one 'for time' header over two triplets split by '2min rest' -> two forTime segments, 120s rest between; no cap stated",
       "scale 20/12 mapped onto both 32/24 KB loads (swings and goblet lunges)",
       "unknown movements -> custom: kb goblet bottom of squat hold, jumping squat",
-      "movement ids unverified: prompt/catalog.json absent in repo"
+      "movement ids unverified: prompt/catalog.json absent in repo",
+      "hand-corrected 2026-12-28: erg -> first named machine kept as id (Scheuni 2026-12-28)"
     ]
   },
   "hashtag": "#legslegslegs",
@@ -64,8 +65,8 @@
                     "rest": false,
                     "items": [
                       {
-                        "id": "erg",
-                        "name": "Erg (choice)",
+                        "id": "row",
+                        "name": "Row",
                         "qty": {
                           "mode": "none"
                         },
