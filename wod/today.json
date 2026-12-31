@@ -1,22 +1,19 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source": "feed",
   "schema": 1,
   "resolver": {
     "by": "claude-nightly",
-    "at": "2026-12-30T07:33:38Z",
-    "confidence": 0.7,
+    "at": "2026-12-31T07:33:29Z",
+    "confidence": 0.85,
     "issues": [
-      "rounds derived: warm up 6 = 3 sets x 2 stations; prehab 6 = 3 sets x 2 stations",
-      "warm up '/' line kept as one station with alternatives (fixture 2026-10-27 shape) = per-set rotation",
-      "warm up 'intep stretch' typo kept verbatim, read as instep stretch",
-      "scale 50/30 mapped onto both 80/55 barbell loads (deadlift, power clean)",
-      "unknown movements -> custom: nose to wall handstand hold, box back squat",
+      "no block header in the text -> kind metcon assumed, label null, minutes null",
+      "no time cap stated -> capSec null",
       "movement ids unverified: prompt/catalog.json absent in repo"
     ]
   },
-  "hashtag": "#legslegslegs",
-  "rpe": "8",
+  "hashtag": "#12nullachtchallenge",
+  "rpe": null,
   "flags": [],
   "programs": [
     {
@@ -26,257 +23,15 @@
         {
           "ordinal": 1,
           "letter": null,
-          "kind": "warmup",
-          "tags": [
-            "warmup"
-          ],
-          "label": "warm up",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": 6,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 45,
-                "restSec": 15,
-                "rounds": 6,
-                "stationMode": "rotate"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "stations",
-                "stations": [
-                  {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "down-up",
-                        "name": "Down up",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "down ups"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "sumo-squat-stretch",
-                        "name": "Sumo squat stretch",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [
-                          "intep stretch + rotation",
-                          "handwalk + push up"
-                        ],
-                        "text": "sumo squat stretch/intep stretch + rotation/handwalk + push up"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "3 sets\n45sec on/15sec off"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "warm up (6min)\n3 sets\n45sec on/15sec off\ndown ups\nsumo squat stretch/intep stretch + rotation/handwalk + push up"
-        },
-        {
-          "ordinal": 2,
-          "letter": null,
-          "kind": "prehab",
-          "tags": [
-            "prehab"
-          ],
-          "label": "prehab",
-          "focus": null,
-          "name": null,
-          "benchmark": false,
-          "minutes": 5,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "interval",
-                "workSec": 30,
-                "restSec": 10,
-                "rounds": 6,
-                "stationMode": "rotate"
-              },
-              "scheme": null,
-              "work": {
-                "mode": "stations",
-                "stations": [
-                  {
-                    "n": 1,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "good-morning",
-                        "name": "Good morning",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "implement"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "barbell good mornings"
-                      }
-                    ]
-                  },
-                  {
-                    "n": 2,
-                    "repeat": 1,
-                    "rest": false,
-                    "items": [
-                      {
-                        "id": "custom:nose to wall handstand hold",
-                        "name": "Nose to wall handstand hold",
-                        "qty": {
-                          "mode": "none"
-                        },
-                        "perSide": false,
-                        "load": {
-                          "mode": "none"
-                        },
-                        "mods": {},
-                        "alternatives": [],
-                        "text": "nose to wall handstand hold"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "3 sets\n30sec on/10sec off"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "prehab (5min)\n3 sets\n30sec on/10sec off\nbarbell good mornings\nnose to wall handstand hold"
-        },
-        {
-          "ordinal": 3,
-          "letter": null,
-          "kind": "strength",
-          "tags": [
-            "strength"
-          ],
-          "label": "strength",
-          "focus": "box backsquats",
-          "name": null,
-          "benchmark": false,
-          "minutes": 20,
-          "series": null,
-          "cycleNote": null,
-          "partner": null,
-          "optional": false,
-          "bonus": false,
-          "segments": [
-            {
-              "role": "main",
-              "chain": null,
-              "title": null,
-              "intent": null,
-              "clock": {
-                "type": "emom",
-                "everySec": 180,
-                "rounds": 6,
-                "alternate": false,
-                "ranges": []
-              },
-              "scheme": null,
-              "work": {
-                "mode": "rows",
-                "rows": [
-                  {
-                    "id": "custom:box back squat",
-                    "name": "Box back squat",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 4
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pct",
-                      "pct": 74,
-                      "pctOf": "1rm backsquat"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "4 reps @74% of 1rm backsquat"
-                  }
-                ]
-              },
-              "riders": [],
-              "capSec": null,
-              "restAfterSec": null,
-              "raw": "box backsquats\nevery 3min x 6"
-            }
-          ],
-          "scale": [],
-          "notes": [],
-          "raw": "strength (20min)\nbox backsquats\nevery 3min x 6\n4 reps @74% of 1rm backsquat"
-        },
-        {
-          "ordinal": 4,
-          "letter": null,
           "kind": "metcon",
           "tags": [
             "metcon"
           ],
-          "label": "metcon",
+          "label": null,
           "focus": null,
           "name": null,
           "benchmark": false,
-          "minutes": 12,
+          "minutes": null,
           "series": null,
           "cycleNote": null,
           "partner": null,
@@ -287,40 +42,24 @@
               "role": "main",
               "chain": null,
               "title": null,
-              "intent": null,
+              "intent": "time",
               "clock": {
-                "type": "amrap",
-                "sec": 720,
-                "maxSec": null
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
               },
               "scheme": null,
               "work": {
                 "mode": "rows",
                 "rows": [
                   {
-                    "id": "deadlift",
-                    "name": "Deadlift",
+                    "id": "burpee",
+                    "name": "Burpee",
                     "qty": {
                       "mode": "reps",
-                      "value": 8
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 80,
-                      "f": 55,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "8 deadlifts 80/55"
-                  },
-                  {
-                    "id": "burpee-over-bar",
-                    "name": "Burpee over bar",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 4
+                      "value": 1000
                     },
                     "perSide": false,
                     "load": {
@@ -328,74 +67,19 @@
                     },
                     "mods": {},
                     "alternatives": [],
-                    "text": "4 burpees over bar"
-                  },
-                  {
-                    "id": "power-clean",
-                    "name": "Power clean",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 4
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "pair",
-                      "m": 80,
-                      "f": 55,
-                      "unit": "kg"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "4 power cleans 80/55"
-                  },
-                  {
-                    "id": "handstand-push-up",
-                    "name": "Handstand push up",
-                    "qty": {
-                      "mode": "reps",
-                      "value": 6
-                    },
-                    "perSide": false,
-                    "load": {
-                      "mode": "none"
-                    },
-                    "mods": {},
-                    "alternatives": [],
-                    "text": "6 handstand push ups"
+                    "text": "1000 burpees"
                   }
                 ]
               },
               "riders": [],
               "capSec": null,
               "restAfterSec": null,
-              "raw": "amrap 12min"
+              "raw": "for time\n1000 burpees"
             }
           ],
-          "scale": [
-            {
-              "target": "deadlift",
-              "options": [
-                "50/30"
-              ]
-            },
-            {
-              "target": "power-clean",
-              "options": [
-                "50/30"
-              ]
-            },
-            {
-              "target": "handstand-push-up",
-              "options": [
-                "elevated hspu",
-                "hand release push ups"
-              ]
-            }
-          ],
-          "notes": [
-            "scale 50/30, elevated hspu, hand release push ups"
-          ],
-          "raw": "metcon (12min)\namrap 12min\n8 deadlifts 80/55\n4 burpees over bar\n4 power cleans 80/55\n6 handstand push ups\nscale 50/30, elevated hspu, hand release push ups"
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n1000 burpees\n#12nullachtchallenge"
         }
       ]
     }

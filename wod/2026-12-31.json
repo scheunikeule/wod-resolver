@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-31",
+  "source": "feed",
+  "schema": 1,
+  "resolver": {
+    "by": "claude-nightly",
+    "at": "2026-12-31T07:33:29Z",
+    "confidence": 0.85,
+    "issues": [
+      "no block header in the text -> kind metcon assumed, label null, minutes null",
+      "no time cap stated -> capSec null",
+      "movement ids unverified: prompt/catalog.json absent in repo"
+    ]
+  },
+  "hashtag": "#12nullachtchallenge",
+  "rpe": null,
+  "flags": [],
+  "programs": [
+    {
+      "name": "class",
+      "title": null,
+      "blocks": [
+        {
+          "ordinal": 1,
+          "letter": null,
+          "kind": "metcon",
+          "tags": [
+            "metcon"
+          ],
+          "label": null,
+          "focus": null,
+          "name": null,
+          "benchmark": false,
+          "minutes": null,
+          "series": null,
+          "cycleNote": null,
+          "partner": null,
+          "optional": false,
+          "bonus": false,
+          "segments": [
+            {
+              "role": "main",
+              "chain": null,
+              "title": null,
+              "intent": "time",
+              "clock": {
+                "type": "forTime",
+                "rounds": null,
+                "capSec": null,
+                "roundRestSec": null,
+                "eachForTime": false
+              },
+              "scheme": null,
+              "work": {
+                "mode": "rows",
+                "rows": [
+                  {
+                    "id": "burpee",
+                    "name": "Burpee",
+                    "qty": {
+                      "mode": "reps",
+                      "value": 1000
+                    },
+                    "perSide": false,
+                    "load": {
+                      "mode": "none"
+                    },
+                    "mods": {},
+                    "alternatives": [],
+                    "text": "1000 burpees"
+                  }
+                ]
+              },
+              "riders": [],
+              "capSec": null,
+              "restAfterSec": null,
+              "raw": "for time\n1000 burpees"
+            }
+          ],
+          "scale": [],
+          "notes": [],
+          "raw": "for time\n1000 burpees\n#12nullachtchallenge"
+        }
+      ]
+    }
+  ]
+}
